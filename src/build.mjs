@@ -1,6 +1,6 @@
 // Gera o site da Blue Butterfly Atelier em _site/, com o desenho «Bastidor» (a proposta B, escolhida pelo Renato a
 // 7 dez 2026; a A «Linha» e a C «Retalho» ficaram no histórico do git, commit 45c9d3a).
-//   node src/build.mjs [--raiz=/blue-butterfly-atelier] [--site=https://renatovalente5.github.io] [--saida=_site]
+//   node src/build.mjs [--raiz=/blue-butterfly-atelier] [--site=https://bluebutterflyatelier.pt] [--saida=_site]
 // Antes: python3 scripts/imagens.py (as fotografias) e python3 scripts/videos.py (o vídeo da capa).
 import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';

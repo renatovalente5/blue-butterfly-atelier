@@ -1,6 +1,11 @@
-# O site da Blue Butterfly Atelier no GitHub Pages: https://renatovalente5.github.io/blue-butterfly-atelier/
+# O site da Blue Butterfly Atelier no GitHub Pages, a cada envio para a main (e à mão: «Run workflow»).
 # Desenho «Bastidor» (a proposta B, escolhida a 7 dez 2026). Pré-visualização: noindex e robots.txt fechado.
 # Sem preços nem pagamentos (as encomendas seguem pelo WhatsApp).
+#
+# O ENDEREÇO: o domínio da loja (https://bluebutterflyatelier.pt, com o DNS na Cloudflare e os registos do GitHub
+# Pages em «DNS only»), escolhido na variável do repositório SITE_URL (Settings → Secrets and variables → Actions →
+# Variables). Sem ela, o que o GitHub Pages dá ao repositório (https://renatovalente5.github.io/blue-butterfly-atelier/).
+# O scripts/endereco.mjs explica as regras.
 name: Publicar
 
 on:
@@ -40,16 +45,34 @@ jobs:
       - name: Preparar as imagens
         run: python scripts/imagens.py
       - name: Construir o site
-        run: sh scripts/construir.sh /blue-butterfly-atelier https://renatovalente5.github.io
-      - name: Conferir o que sai
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          SITE_BASE: ${{ vars.SITE_BASE }}
         run: |
           set -euo pipefail
+          SITE="$(node scripts/endereco.mjs site)"
+          BASE="$(node scripts/endereco.mjs base)"
+          echo "o site: ${SITE}${BASE}/"
+          sh scripts/construir.sh "$BASE" "$SITE"
+      - name: Conferir o que sai
+        env:
+          SITE_URL: ${{ vars.SITE_URL }}
+          SITE_BASE: ${{ vars.SITE_BASE }}
+        run: |
+          set -euo pipefail
+          SITE="$(node scripts/endereco.mjs site)"
+          BASE="$(node scripts/endereco.mjs base)"
           for f in _site/index.html _site/404.html _site/pecas/index.html _site/pecas/bebe/index.html _site/peca/estojo-raposa/index.html \
                    _site/pedido/index.html _site/sobre/index.html _site/termos/index.html _site/privacidade/index.html; do
             test -f "$f" || { echo "FALTA $f"; exit 1; }
           done
           grep -q 'name="robots" content="noindex' _site/index.html || { echo "a pré-visualização tem de ser noindex"; exit 1; }
           grep -q 'Disallow: /' _site/robots.txt || { echo "o robots.txt tem de fechar tudo"; exit 1; }
+          grep -qF "<link rel=\"canonical\" href=\"${SITE}${BASE}/\">" _site/index.html || { echo "o endereço do site tem de ser ${SITE}${BASE}/"; exit 1; }
+          case "$SITE" in
+            *.github.io) ;;
+            *) if grep -rlIF 'github.io' _site; then echo "sobrou o endereço do github.io"; exit 1; fi ;;
+          esac
           echo "ok: $(find _site -type f | wc -l | tr -d ' ') ficheiros"
       - uses: actions/configure-pages@983d7736d9b0ae728b81ab479565c72886d7745b # v5
       - uses: actions/upload-pages-artifact@56afc609e74202658d3ffba0e8f6dda462b719fa # v3

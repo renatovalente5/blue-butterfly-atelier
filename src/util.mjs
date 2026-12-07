@@ -1,6 +1,6 @@
 // Ajudas do gerador: endereços, imagens, vídeos, ícones e contactos.
 // O build.mjs chama configurar() antes de gerar: `raiz` é onde estão os assets e `base` é onde ficam as páginas
-// (as duas iguais: a raiz do site, ou /blue-butterfly-atelier no GitHub Pages).
+// (as duas iguais: a raiz do site no domínio da loja, ou /blue-butterfly-atelier no GitHub Pages sem domínio).
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
