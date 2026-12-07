@@ -37,6 +37,19 @@ export const categoria = (id) => CATEGORIAS.find((c) => c.id === id);
 export const pecasDe = (id) => PECAS.filter((p) => p.categoria === id);
 export const urlPeca = (p) => url(`/peca/${p.id}/`);
 export const urlCategoria = (c) => url(c ? `/pecas/${c.id || c}/` : '/pecas/');
+/**
+ * O enquadramento da fotografia de uma categoria no aro (o círculo): «foco» é o ponto da fotografia que fica à vista
+ * ("X% Y%", como o object-position) e «zoom» aproxima à volta desse ponto (de 1 a 3). São os dois campos de
+ * content/categorias.json que o backoffice há de mexer; um valor estragado pára o build em vez de sair torto.
+ */
+export function enquadramento(c) {
+  const foco = c.foco ?? '50% 50%';
+  const m = /^(\d{1,3})% (\d{1,3})%$/.exec(foco);
+  if (!m || Number(m[1]) > 100 || Number(m[2]) > 100) throw new Error(`Categoria ${c.id}: o «foco» tem de ser «X% Y%», de 0 a 100`);
+  const zoom = c.zoom ?? 1;
+  if (typeof zoom !== 'number' || !(zoom >= 1 && zoom <= 3)) throw new Error(`Categoria ${c.id}: o «zoom» tem de ser um número de 1 a 3`);
+  return { zoom, estilo: `style="object-position: ${foco}${zoom > 1 ? `; transform: scale(${zoom}); transform-origin: ${foco}` : ''}"` };
+}
 /** O texto alternativo de uma fotografia: o nome da peça (e o número, quando há várias). */
 export function altDe(p, i = 0) {
   return p.fotos.length > 1 && i > 0 ? `${p.nome}, fotografia ${i + 1}` : p.nome;

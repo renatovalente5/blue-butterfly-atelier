@@ -5,7 +5,7 @@
 // Letras: Literata (títulos) e Cabin (texto).
 import {
   LOJA, CATEGORIAS, PECAS, esc, url, img, video, icone, logo, FORA, whatsappUrl, instagramUrl,
-  urlPeca, urlCategoria, categoria, pecasDe, altDe,
+  urlPeca, urlCategoria, categoria, pecasDe, altDe, enquadramento,
 } from '../util.mjs';
 import { cabeca, atributosHtml, catalogoJson } from '../comum.mjs';
 import { contactos } from '../textos.mjs';
@@ -95,6 +95,14 @@ ${rodape()}
 </html>`;
 }
 
+// ——— categorias: o aro (fotografia redonda) com o enquadramento de content/categorias.json ———
+function aro(c) {
+  const { zoom, estilo } = enquadramento(c);
+  // com zoom, a fotografia mostra-se maior: pede-se a versão à medida para não ficar desfocada
+  const sizes = `(min-width: 700px) ${Math.round(160 * zoom)}px, ${Math.round(28 * zoom)}vw`;
+  return `<li><a class="aro" href="${urlCategoria(c)}"><span class="aro__foto">${img(c.foto, { alt: '', sizes, atributos: estilo })}</span><span class="aro__nome">${esc(c.nome)}</span></a></li>`;
+}
+
 // ——— peças ———
 function cartao(p, { sizes = '(min-width: 1100px) 280px, (min-width: 700px) 30vw, 46vw' } = {}) {
   return `<a class="cartao" href="${urlPeca(p)}">
@@ -126,7 +134,7 @@ export function inicio() {
 <section class="seccao seccao--cats" aria-labelledby="cats-titulo">
   <div class="contentor">
     <h2 class="seccao__titulo" id="cats-titulo">${esc(t.categorias)}</h2>
-    <ul class="aros">${CATEGORIAS.map((c) => `<li><a class="aro" href="${urlCategoria(c)}"><span class="aro__foto">${img(c.foto, { alt: '', sizes: '(min-width: 700px) 160px, 28vw' })}</span><span class="aro__nome">${esc(c.nome)}</span></a></li>`).join('')}</ul>
+    <ul class="aros">${CATEGORIAS.map((c) => aro(c)).join('')}</ul>
   </div>
 </section>
 

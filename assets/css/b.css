@@ -188,6 +188,8 @@ html.menu-aberto { overflow: hidden; }
 .aro__foto::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px dashed var(--rosa); }
 .aro__foto picture, .aro__foto img { width: 100%; height: 100%; border-radius: 50%; }
 .aro__foto img { object-fit: cover; background: var(--areia); }
+/* o zoom do enquadramento (transform no img) fica dentro do círculo; o clip-path segura-o também no Safari */
+.aro__foto picture { overflow: hidden; clip-path: circle(50%); }
 .aro__nome { font-family: var(--serifa); font-size: 1.0625rem; font-weight: 500; line-height: 1.25; }
 .aro:hover .aro__nome { text-decoration-line: underline; text-decoration-color: var(--rosa); text-decoration-thickness: 2px; text-underline-offset: 5px; }
 @media (prefers-reduced-motion: no-preference) {
