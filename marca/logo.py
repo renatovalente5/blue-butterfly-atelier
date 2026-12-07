@@ -230,6 +230,48 @@ def vertical(branco=False, engrossar=1.4):
     return svg(L, H, '\n  '.join(partes))
 
 
+def assinatura(branco=False, engrossar=1.7):
+    """As letras do vertical (o nome, «— ATELIER —» e «by Carina Duarte ♥») com o símbolo à esquerda, da altura
+    delas. Para o rodapé em colunas, onde o vertical fica alto demais e o horizontal não tem a assinatura."""
+    cor = '#FFFFFF' if branco else NOITE
+    m = engrossar                            # a folga do traço que engrossa o nome
+    nome = Texto(ALLURA, 'Blue Butterfly', 100)
+    b = nome.limites()
+    larg_nome = b[2] - b[0]
+    cx = m + larg_nome / 2                   # o eixo das letras
+    xn, yn = m - b[0], m - b[1]
+    letras = [f'<path d="{nome.caminho(xn, yn)}" fill="{cor}" stroke="{cor}" stroke-width="{engrossar}" stroke-linejoin="round"/>']
+    lim = nome.limites(xn, yn)
+    at = Texto(NUNITO, 'ATELIER', 19, espacamento=0.5, variacoes=nunito(700))
+    ba = at.limites()
+    xa = cx - (ba[2] - ba[0]) / 2 - ba[0]
+    ya = lim[3] + 10 - ba[1]
+    letras.append(f'<path d="{at.caminho(xa, ya)}" fill="{cor}"/>')
+    la = at.limites(xa, ya)
+    ymeio = (la[1] + la[3]) / 2
+    traco = 54
+    letras.append(f'<path d="M{la[0] - 16 - traco:.1f} {ymeio:.1f}h{traco} M{la[2] + 16:.1f} {ymeio:.1f}h{traco}" '
+                  f'stroke="{cor}" stroke-width="1.8" stroke-linecap="round" opacity=".55"/>')
+    por = Texto(ALLURA, 'by Carina Duarte', 44)
+    bp = por.limites()
+    tam_cor = 15
+    xp = cx - (bp[2] - bp[0] + 8 + tam_cor) / 2 - bp[0]
+    yp = la[3] + 14 - bp[1]
+    letras.append(f'<path d="{por.caminho(xp, yp)}" fill="{cor}" stroke="{cor}" stroke-width=".8" stroke-linejoin="round"/>')
+    lp = por.limites(xp, yp)
+    letras.append(coracao(lp[2] + 8 + tam_cor / 2, (lp[1] + lp[3]) / 2 - tam_cor * 0.42, tam_cor, ROSA))
+    H = lp[3] + 4
+    # o símbolo: o que se vê dele com 92 % da altura das letras, centrado na vertical
+    alt = H * 0.92
+    k = alt / (Y_MAX - Y_MIN)
+    larg_simb = (X_MAX - X_MIN) * k
+    folga = 22
+    corpo = (f'<g transform="translate({-X_MIN * k:.2f} {(H - alt) / 2 - Y_MIN * k:.2f}) scale({k:.4f})">\n  '
+             f'{simbolo({"noite": "#FFFFFF"} if branco else None)}\n  </g>\n  '
+             f'<g transform="translate({larg_simb + folga:.2f} 0)">\n  ' + '\n  '.join(letras) + '\n  </g>')
+    return svg(larg_simb + folga + larg_nome + 2 * m, H, corpo)
+
+
 def so_simbolo(pesponto=True, antenas=True, fundo=None):
     corpo = simbolo(pesponto=pesponto, antenas=antenas)
     if fundo:
@@ -248,6 +290,8 @@ if __name__ == '__main__':
         'logo-linha-branco.svg': horizontal(branco=True, com_atelier=False),
         'logo-vertical.svg': vertical(),
         'logo-vertical-branco.svg': vertical(branco=True),
+        'logo-assinatura.svg': assinatura(),
+        'logo-assinatura-branco.svg': assinatura(branco=True),
     }
     for nome, conteudo in ficheiros.items():
         with open(os.path.join(SAIDA, nome), 'w') as f:

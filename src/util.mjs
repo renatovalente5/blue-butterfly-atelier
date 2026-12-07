@@ -148,7 +148,7 @@ export function icone(nome, classe = 'icone') {
 /** O logótipo como imagem (as SVG de assets/marca/). */
 export function logo(qual = 'horizontal', { classe = '', branco = false, largura, altura, prioridade = false } = {}) {
   const f = `/assets/marca/logo-${qual}${branco ? '-branco' : ''}.svg`;
-  const medidas = { horizontal: [619, 111], linha: [619, 109], vertical: [529, 342] }[qual] || [];
+  const medidas = { horizontal: [619, 111], linha: [619, 109], vertical: [529, 342], assinatura: [705, 183] }[qual] || [];
   const [w, h] = [largura || medidas[0], altura || medidas[1]];
   return `<img${classe ? ` class="${classe}"` : ''} src="${asset(f)}" alt="Blue Butterfly Atelier" width="${w}" height="${h}"${prioridade ? ' fetchpriority="high"' : ''} decoding="async">`;
 }
