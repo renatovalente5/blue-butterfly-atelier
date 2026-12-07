@@ -3,7 +3,7 @@
    Pares medidos (WCAG, legal-comum contraste()): tinta #24304A / linho 11,5:1 · tinta-2 #5B6170 / linho 5,4:1 ·
    azul #2F6299 / linho 5,5:1 · branco / azul 6,3:1 · branco / azul-forte #264F7D 8,4:1 · branco / tinta 13,2:1 ·
    contorno dos campos #8A806F / branco 3,9:1 (/ linho 3,4:1) · rosa / tinta 6,0:1 (a conta do pedido) ·
-   marcador #6F6A5E / branco 5,4:1. O rosa e o céu só enfeitam (pespontos, aros), nunca em letras.
+   marcador #6F6A5E / branco 5,4:1. O rosa e o céu só enfeitam (pespontos, aros, a aspa grande), nunca em letras.
    Rodapé na noite: branco 11,0:1 · #E8EDF5 9,4:1 · #D5DDEA 8,0:1 · céu (ícones) 6,2:1. */
 @font-face { font-family: 'Literata'; src: url('../fontes/literata.woff2') format('woff2'); font-weight: 200 900; font-style: normal; font-display: swap; }
 @font-face { font-family: 'Cabin'; src: url('../fontes/cabin.woff2') format('woff2'); font-weight: 400 700; font-style: normal; font-display: swap; }
@@ -233,6 +233,8 @@ html.menu-aberto { overflow: hidden; }
 .atelier-curto__foto::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px dashed var(--rosa); }
 .atelier-curto__foto picture, .atelier-curto__foto img { width: 100%; height: 100%; border-radius: 50%; }
 .atelier-curto__foto img { object-fit: cover; object-position: 50% 0%; background: var(--areia); }
+/* a aspa grande cor-de-rosa por cima da frase dela (enfeite: o «/ ''» esconde-a dos leitores de ecrã) */
+.atelier-curto blockquote::before { content: '“'; content: '“' / ''; display: block; height: .5em; margin-bottom: 6px; font-family: var(--serifa); font-size: 5rem; font-weight: 600; line-height: 1; color: var(--rosa); }
 .atelier-curto blockquote p { max-width: 22ch; font-family: var(--serifa); font-size: clamp(1.5rem, 2.8vw, 2.25rem); font-weight: 500; line-height: 1.25; text-wrap: balance; }
 .atelier-curto__quem { margin-top: 14px; font-size: .8125rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--tinta-2); }
 .atelier-curto .ligacao { margin-top: 18px; }
