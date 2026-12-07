@@ -3,6 +3,7 @@
 // «[por confirmar: …]» (o site está em noindex até lá). Os textos da lei vêm da legal-comum.
 // Regras do Renato: a identificação NÃO vai no rodapé (vai nos Termos e na Privacidade); o Livro de Reclamações só
 // no rodapé, discreto; a morada e o «a lei obriga» não se pedem à cliente antes de ela pagar o site.
+// A garantia vai sem a frase do «feito à mão» (dizia que as variações vêm descritas na ficha de cada peça, e não vêm).
 import {
   LIVRE_RESOLUCAO, SEM_LIVRE_RESOLUCAO_PERSONALIZADO, FORMULARIO_LIVRE_RESOLUCAO, COMO_SE_FAZ_A_ENCOMENDA,
   textoGarantia, ralHtml, destinatariosHtml, direitosHtml, LIVRO_URL,
@@ -12,16 +13,34 @@ import { LOJA, esc, url, FORA, porConfirmar, instagramDM, whatsappUrl, telefoneL
 const valor = (v, falta) => (typeof v === 'string' && v.trim() ? esc(v.trim()) : porConfirmar(falta));
 const paragrafos = (t) => t.split('\n\n').map((x) => `<p>${esc(x)}</p>`).join('');
 
+// Espaços que não partem a linha, só no texto (nunca dentro das etiquetas): «5 000 €», «art. 18.º»,
+// «n.º 24/2014», «14 dias»; e a lei inteira («Decreto-Lei n.º 24/2014») fica numa só linha.
+const NB = '&nbsp;';
+function inseparaveis(html) {
+  return html.split(/(<[^>]*>)/).map((parte, i) => (i % 2 ? parte : parte
+    .replace(/(\d) (?=\d{3}\b)/g, `$1${NB}`)
+    .replace(/(\d) (?=€)/g, `$1${NB}`)
+    .replace(/\b(arts?\.|n\.º) (?=\d)/g, `$1${NB}`)
+    .replace(/(\d\.º) (a|e) (?=\d)/g, `$1${NB}$2${NB}`)
+    .replace(/(\d) (?=(dias|meses|anos|mês)\b)/g, `$1${NB}`)
+    .replace(/\b((?:Decreto-)?Lei) n\.º(?:&nbsp;| )(\d+\/\d+)/g, `<span class="sem-quebra">$1 n.º${NB}$2</span>`)
+  )).join('');
+}
+
 export function paginasLegais() {
   const e = LOJA.empresa;
-  const email = e.email || LOJA.email;
-  const emailHtml = `<a href="mailto:${esc(email)}">${esc(email)}</a>`;
+  // O email foi deduzido do nome do Instagram e a Carina ainda não o confirmou (loja.json › emailPorConfirmar):
+  // até lá não se publica (podia ser de outra pessoa) e aparece «[por confirmar: email]», como o NIF e a morada.
+  const email = LOJA.emailPorConfirmar ? '' : (e.email || LOJA.email);
+  const emailHtml = email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : porConfirmar('email');
+  // rótulo numa coluna e valor noutra: o valor longo (ou a nota do WhatsApp) não desce para debaixo do rótulo
+  const linha = (rotulo, html) => `<li><span class="identificacao__rotulo">${rotulo}</span><span class="identificacao__valor">${html}</span></li>`;
   const identificacao = `<ul class="identificacao">
-  <li><span>Nome</span> ${valor(e.nome, 'nome de quem vende')}</li>
-  <li><span>NIF</span> ${valor(e.nif, 'NIF')}</li>
-  <li><span>Morada</span> ${valor(e.morada, 'morada')}</li>
-  <li><span>Email</span> ${emailHtml}</li>
-  <li><span>WhatsApp</span> <a href="${whatsappUrl()}" ${FORA}>${esc(telefoneLegivel())}</a> <small>(chamada para a rede móvel nacional)</small></li>
+  ${linha('Nome', valor(e.nome, 'nome de quem vende'))}
+  ${linha('NIF', valor(e.nif, 'NIF'))}
+  ${linha('Morada', valor(e.morada, 'morada'))}
+  ${linha('Email', emailHtml)}
+  ${linha('WhatsApp', `<a href="${whatsappUrl()}" ${FORA}>${esc(telefoneLegivel())}</a> <small>(chamada para a rede móvel nacional)</small>`)}
 </ul>`;
   const prazo = LOJA.prazo ? esc(LOJA.prazo) : porConfirmar('prazo habitual');
   const entrega = LOJA.entrega ? esc(LOJA.entrega) : porConfirmar('formas de entrega e portes');
@@ -46,7 +65,7 @@ ${COMO_SE_FAZ_A_ENCOMENDA({ canal: 'whatsapp', urlTermos: url('/termos/') })}
 <p>${esc(SEM_LIVRE_RESOLUCAO_PERSONALIZADO)}</p>
 <details class="formulario-lr"><summary>Formulário de livre resolução</summary><pre>${esc(FORMULARIO_LIVRE_RESOLUCAO)}</pre></details>
 <h2>7. Garantia</h2>
-${paragrafos(textoGarantia({ feitoAMao: true }))}
+${paragrafos(textoGarantia())}
 <h2>8. Litígios e reclamações</h2>
 ${ralHtml({ ambito: 'nacional' })}
 <p>Pode também usar o <a href="${LIVRO_URL}" ${FORA}>Livro de Reclamações Eletrónico</a>.</p>`,
@@ -65,9 +84,9 @@ ${identificacao}
 <h2>A quem os damos</h2>
 ${destinatariosHtml({ alojamento: 'github-pages', email: 'google', whatsapp: true, instagram: true }, { formato: 'lista' })}
 <h2>Os seus direitos</h2>
-${direitosHtml({ email })}`,
+${email ? direitosHtml({ email }) : direitosHtml({ email: 'por-confirmar@exemplo.invalid' }).replace(/<a href="mailto:por-confirmar@exemplo\.invalid">por-confirmar@exemplo\.invalid<\/a>/, porConfirmar('email'))}`,
     },
-  ];
+  ].map((pg) => ({ ...pg, html: inseparaveis(pg.html) }));
 }
 
 /** Os contactos (na página «Sobre» e no pedido). */
@@ -75,4 +94,4 @@ export const contactos = () => [
   { nome: 'WhatsApp', texto: telefoneLegivel(), href: whatsappUrl(), icone: 'whatsapp', nota: 'Chamada para a rede móvel nacional' },
   { nome: 'Instagram', texto: `@${LOJA.instagram}`, href: instagramDM(), icone: 'instagram' },
   { nome: 'Email', texto: LOJA.email, href: `mailto:${LOJA.email}`, icone: 'email' },
-];
+].filter((c) => !(c.nome === 'Email' && LOJA.emailPorConfirmar));

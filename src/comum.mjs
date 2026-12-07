@@ -47,7 +47,8 @@ export function catalogoJson() {
     c[p.id] = {
       nome: p.nome,
       categoria: categoria(p.categoria).nome,
-      personalizar: (p.personalizar || []).join(', '),
+      // «Nome, cores» e não «Nome, Cores»: só a primeira palavra da lista leva maiúscula
+      personalizar: (p.personalizar || []).map((x, i) => (i ? x.charAt(0).toLowerCase() + x.slice(1) : x)).join(', '),
       foto: imgUrl(p.fotos[0], 360),
       url: urlPeca(p),
       link: absoluto(urlPeca(p)),

@@ -111,11 +111,13 @@ function aro(c) {
 }
 
 // ——— peças ———
-function cartao(p, { sizes = '(min-width: 1100px) 280px, (min-width: 700px) 30vw, 46vw' } = {}) {
+// comCat: o nome da categoria por baixo do nome da peça, só nas listas que misturam categorias
+// (numa página de categoria, ou em «Mais em Bebé», seria a mesma palavra repetida em todos os cartões)
+function cartao(p, { sizes = '(min-width: 1100px) 280px, (min-width: 700px) 30vw, 46vw', comCat = true } = {}) {
   return `<a class="cartao" href="${urlPeca(p)}">
   <span class="cartao__foto">${img(p.fotos[0], { alt: '', sizes })}</span>
   <span class="cartao__nome">${esc(p.nome)}</span>
-  <span class="cartao__cat">${esc(categoria(p.categoria).nome)}</span>
+  ${comCat ? `<span class="cartao__cat">${esc(categoria(p.categoria).nome)}</span>` : ''}
 </a>`;
 }
 
@@ -177,7 +179,7 @@ export function pecas(cat) {
   const lista = cat ? pecasDe(cat.id) : PECAS;
   const caminho = cat ? `/pecas/${cat.id}/` : '/pecas/';
   return {
-    caminho, titulo: cat ? cat.nome : 'Peças', classe: 'pg-pecas',
+    caminho, titulo: cat ? cat.nome : 'Peças', classe: 'pg-pecas', imagem: cat ? cat.foto : undefined,
     descricao: cat ? `${cat.nome}: ${cat.frase}` : 'Todas as peças da Blue Butterfly Atelier: para bebé, criança, presentes e empresas, feitas por encomenda.',
     corpo: `<div class="contentor loja">
   <div class="loja__topo">
@@ -192,7 +194,7 @@ export function pecas(cat) {
     </nav>
   </div>
   <div class="loja__painel" data-painel aria-live="polite">
-    <ul class="grelha">${lista.map((p) => `<li>${cartao(p)}</li>`).join('')}</ul>
+    <ul class="grelha">${lista.map((p) => `<li>${cartao(p, { comCat: !cat })}</li>`).join('')}</ul>
   </div>
 </div>`,
   };
@@ -233,7 +235,7 @@ export function peca(p) {
     </div>
   </article>
   ${outras.length ? `<section class="seccao seccao--outras" aria-labelledby="outras-titulo"><div class="outras__topo"><h2 class="seccao__titulo" id="outras-titulo">Mais em ${esc(c.nome)}</h2><a class="ligacao" href="${urlCategoria(c)}">Ver todas${icone('seta')}</a></div>
-  <ul class="grelha grelha--4">${outras.map((x) => `<li>${cartao(x)}</li>`).join('')}</ul></section>` : ''}
+  <ul class="grelha grelha--4">${outras.map((x) => `<li>${cartao(x, { comCat: false })}</li>`).join('')}</ul></section>` : ''}
 </div>`,
   };
 }
@@ -284,7 +286,7 @@ ${catalogoJson()}`,
 export function sobre() {
   const s = LOJA.sobre;
   return {
-    caminho: '/sobre/', titulo: 'Sobre mim', descricao: `${LOJA.dona}: ${s.paragrafos[0]}`, imagem: 'carina-sorriso', classe: 'pg-sobre',
+    caminho: '/sobre/', titulo: 'Sobre mim', descricao: `${LOJA.dona}: ${s.paragrafos[0]}`, classe: 'pg-sobre',
     corpo: `<section class="seccao seccao--primeira"><div class="contentor sobre">
   <div class="sobre__foto">${img('carina-sorriso', { alt: 'A Carina Duarte, sentada numa manta ao ar livre, a sorrir', sizes: '(min-width: 900px) 380px, 76vw', prioridade: true })}</div>
   <div class="sobre__texto">

@@ -111,6 +111,16 @@
 
   // ——— os separadores das categorias: trocam só o painel, sem saltar para o topo ———
   var painel = $('[data-painel]');
+  // o separador da categoria aberta fica à vista (no telemóvel a fila corre para o lado e «Empresas» ficava fora do ecrã)
+  function separadorAVista(suave) {
+    var fila = $('[data-separadores]');
+    var a = fila && $('[aria-current="page"]', fila);
+    if (!a || fila.scrollWidth <= fila.clientWidth + 1) return;
+    var alvo = Math.max(0, a.offsetLeft - (fila.clientWidth - a.offsetWidth) / 2);
+    if (fila.scrollTo) fila.scrollTo({ left: alvo, behavior: suave && !menos.matches ? 'smooth' : 'auto' });
+    else fila.scrollLeft = alvo;
+  }
+  separadorAVista(false);
   function trocar(endereco, empurrar) {
     if (!painel) { location.href = endereco; return; }
     painel.setAttribute('aria-busy', 'true');
@@ -124,7 +134,7 @@
       if (!novo) throw new Error('sem painel');
       painel.innerHTML = novo.innerHTML;
       var atuais = $('[data-separadores]');
-      if (seps && atuais) atuais.innerHTML = seps.innerHTML;
+      if (seps && atuais) { atuais.innerHTML = seps.innerHTML; separadorAVista(true); }
       $$('[data-troca-titulo]').forEach(function (el) {
         var igual = doc.querySelector('[data-troca-titulo="' + el.getAttribute('data-troca-titulo') + '"]');
         if (igual) el.innerHTML = igual.innerHTML;

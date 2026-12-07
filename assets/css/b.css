@@ -33,6 +33,9 @@
   --pesponto: repeating-linear-gradient(90deg, var(--rosa) 0 8px, transparent 8px 14px);
 }
 @media (min-width: 900px) { :root { --cab: 88px; } }
+/* o «light dark» é por causa das apps da Meta no Android (não escurecem a página); no computador em modo escuro, com as
+   barras sempre à vista, a barra da página ficava escura: fica clara, como o site */
+@media (prefers-color-scheme: dark) { :root { scrollbar-color: #c1c1c1 #fafafa; } }
 
 *, *::before, *::after { box-sizing: border-box; }
 [hidden] { display: none !important; }
@@ -48,6 +51,8 @@ picture { display: block; }
 a { color: inherit; }
 h1, h2, h3 { margin: 0; font-family: var(--serifa); font-weight: 600; line-height: 1.12; letter-spacing: -0.01em; text-wrap: balance; }
 p { margin: 0; }
+/* sem uma palavra sozinha na última linha */
+p, li { text-wrap: pretty; }
 ul { margin: 0; padding: 0; list-style: none; }
 blockquote, figure { margin: 0; }
 button { font: inherit; color: inherit; background: none; border: 0; padding: 0; cursor: pointer; }
@@ -137,7 +142,9 @@ html.menu-aberto { overflow: hidden; }
 .gaveta__nav { display: grid; justify-items: center; margin-top: 8px; }
 .gaveta__nav a { display: inline-flex; align-items: center; gap: 12px; min-height: 60px; font-family: var(--serifa); font-size: 2rem; font-weight: 500; text-decoration: none; }
 .gaveta__nav a:hover { text-decoration-line: underline; text-decoration-style: dashed; text-decoration-color: var(--rosa); text-decoration-thickness: 2px; text-underline-offset: 10px; }
-.gaveta__nav .conta { font-family: var(--letra); }
+/* o número do cesto ao lado de «Pedido», fora da conta do centro (senão a palavra fica desviada para a esquerda) */
+.gaveta__nav a { position: relative; }
+.gaveta__nav .conta { position: absolute; top: 50%; left: calc(100% + 10px); translate: 0 -50%; font-family: var(--letra); }
 .gaveta__cats { display: flex; flex-wrap: wrap; justify-content: center; gap: 2px 20px; max-width: 340px; }
 .gaveta__cats::before { content: ''; flex: 0 0 64px; height: 2px; margin: 0 calc(50% - 32px) 16px; background: var(--pesponto); }
 .gaveta__cats a { display: inline-flex; align-items: center; min-height: 40px; font-size: .8125rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--tinta-2); text-decoration: none; }
@@ -185,9 +192,13 @@ html.menu-aberto { overflow: hidden; }
 .aros > li { scroll-snap-align: start; min-width: 0; }
 @media (min-width: 700px) { .aros { grid-auto-flow: row; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: clamp(16px, 3vw, 44px); overflow: visible; max-width: 960px; margin-inline: auto; padding-inline: 0; } }
 .aro { display: grid; justify-items: center; gap: 12px; text-align: center; text-decoration: none; }
-.aro__foto { position: relative; display: block; width: 100%; aspect-ratio: 1; padding: 6px; border-radius: 50%; }
+/* No Safari, a fotografia com «height: 100%» dentro de uma caixa com aspect-ratio e padding fica mais alta do que larga
+   (conta a altura sem tirar o padding) e o círculo saía oval: a fotografia tem a sua própria proporção 1:1 e a caixa
+   não cresce (min-height: 0). Vale para os três círculos: categorias, atelier e «Sobre mim». */
+.aro__foto { position: relative; display: block; width: 100%; aspect-ratio: 1; min-height: 0; padding: 6px; border-radius: 50%; }
 .aro__foto::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px dashed var(--rosa); }
-.aro__foto picture, .aro__foto img { width: 100%; height: 100%; border-radius: 50%; }
+.aro__foto picture { width: 100%; aspect-ratio: 1; border-radius: 50%; }
+.aro__foto img { width: 100%; height: 100%; border-radius: 50%; }
 .aro__foto img { object-fit: cover; background: var(--areia); }
 /* o zoom do enquadramento (transform no img) fica dentro do círculo; o clip-path segura-o também no Safari */
 .aro__foto picture { overflow: hidden; clip-path: circle(50%); }
@@ -204,7 +215,7 @@ html.menu-aberto { overflow: hidden; }
 .cartao__foto picture, .cartao__foto img { width: 100%; height: 100%; }
 .cartao__foto img { object-fit: cover; transition: transform .6s; }
 .cartao:hover .cartao__foto img { transform: scale(1.04); }
-.cartao__nome { font-family: var(--serifa); font-size: 1.0625rem; font-weight: 500; line-height: 1.3; }
+.cartao__nome { font-family: var(--serifa); font-size: 1.0625rem; font-weight: 500; line-height: 1.3; text-wrap: balance; }
 .cartao:hover .cartao__nome { text-decoration-line: underline; text-decoration-color: var(--rosa); text-decoration-thickness: 2px; text-underline-offset: 4px; }
 .cartao__cat { font-size: .875rem; font-weight: 400; color: var(--tinta-2); }
 
@@ -229,10 +240,11 @@ html.menu-aberto { overflow: hidden; }
 /* o atelier, em curto: a Carina num bastidor */
 .atelier-curto { display: grid; gap: clamp(28px, 5vw, 80px); align-items: center; justify-items: center; text-align: center; }
 @media (min-width: 800px) { .atelier-curto { grid-template-columns: minmax(0, 360px) minmax(0, 1fr); justify-items: start; text-align: left; max-width: 1000px; } }
-.atelier-curto__foto { position: relative; width: min(260px, 70vw); aspect-ratio: 1; padding: 8px; border-radius: 50%; }
+.atelier-curto__foto { position: relative; width: min(260px, 70vw); aspect-ratio: 1; min-height: 0; padding: 8px; border-radius: 50%; }
 @media (min-width: 800px) { .atelier-curto__foto { width: 100%; } }
 .atelier-curto__foto::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px dashed var(--rosa); }
-.atelier-curto__foto picture, .atelier-curto__foto img { width: 100%; height: 100%; border-radius: 50%; }
+.atelier-curto__foto picture { width: 100%; aspect-ratio: 1; border-radius: 50%; }
+.atelier-curto__foto img { width: 100%; height: 100%; border-radius: 50%; }
 .atelier-curto__foto img { object-fit: cover; object-position: 50% 0%; background: var(--areia); }
 /* a aspa grande cor-de-rosa por cima da frase dela (enfeite: o «/ ''» esconde-a dos leitores de ecrã) */
 .atelier-curto blockquote::before { content: '“'; content: '“' / ''; display: block; height: .5em; margin-bottom: 6px; font-family: var(--serifa); font-size: 5rem; font-weight: 600; line-height: 1; color: var(--rosa); }
@@ -348,6 +360,15 @@ html.menu-aberto { overflow: hidden; }
 .campo { display: block; width: 100%; margin-top: 6px; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--contorno); background: #fff; color: var(--tinta); line-height: 1.4; resize: vertical; }
 .campo::placeholder { color: #6F6A5E; }
 .campo:focus { outline: 3px solid rgba(47, 98, 153, .35); outline-offset: 0; border-color: var(--azul); }
+/* no Safari em modo escuro, a pega de esticar a caixa ficava clara, quase invisível: desenhada só no Safari (no Chromium
+   uma pega desenhada desaparece) */
+@media (prefers-color-scheme: dark) {
+  @supports (font: -apple-system-body) {
+    .campo::-webkit-resizer {
+      background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M9.5 2.5 2.5 9.5M9.5 6 6 9.5' fill='none' stroke='%238A806F' stroke-width='1.1' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat right 3px bottom 3px / 9px 9px;
+    }
+  }
+}
 .qtd { display: inline-flex; align-items: center; border: 1px solid var(--contorno); border-radius: 8px; background: #fff; }
 .qtd button { display: inline-grid; place-items: center; width: 42px; height: 42px; }
 .qtd button .icone { width: 18px; height: 18px; }
@@ -362,14 +383,17 @@ html.menu-aberto { overflow: hidden; }
 .pedido-enviar .ligacao { justify-self: start; }
 .pedido-nota { margin-top: 18px; max-width: 52ch; font-size: .9375rem; color: var(--tinta-2); }
 .pedido-estado { margin-top: 10px; min-height: 1.6em; font-weight: 700; color: var(--azul); }
+/* vazio, não ocupa lugar (ficava um buraco por cima do rodapé); continua na página para o leitor de ecrã o anunciar */
+.pedido-estado:empty { min-height: 0; margin-top: 0; }
 
 /* sobre: a Carina num bastidor, o texto numa coluna estreita */
 .sobre { display: grid; gap: clamp(28px, 5vw, 88px); align-items: start; }
 @media (min-width: 900px) { .sobre { grid-template-columns: minmax(0, 380px) minmax(0, 1fr); } }
-.sobre__foto { position: relative; width: min(280px, 76vw); aspect-ratio: 1; padding: 8px; border-radius: 50%; }
+.sobre__foto { position: relative; width: min(280px, 76vw); aspect-ratio: 1; min-height: 0; padding: 8px; border-radius: 50%; }
 @media (min-width: 900px) { .sobre__foto { width: 100%; position: sticky; top: calc(var(--cab) + 32px); } }
 .sobre__foto::before { content: ''; position: absolute; inset: 0; border-radius: 50%; border: 2px dashed var(--rosa); }
-.sobre__foto picture, .sobre__foto img { width: 100%; height: 100%; border-radius: 50%; }
+.sobre__foto picture { width: 100%; aspect-ratio: 1; border-radius: 50%; }
+.sobre__foto img { width: 100%; height: 100%; border-radius: 50%; }
 .sobre__foto img { object-fit: cover; object-position: 50% 30%; background: var(--areia); }
 .sobre__texto { max-width: 36rem; }
 .sobre__texto h1 { margin-bottom: 18px; font-size: clamp(2.25rem, 4.4vw, 3.5rem); }
@@ -399,8 +423,10 @@ html.menu-aberto { overflow: hidden; }
 .texto ol { list-style: decimal; }
 .texto a { color: var(--azul); text-underline-offset: 3px; }
 .texto .identificacao { list-style: none; padding: 4px 0 14px; border-block: 1.5px dashed var(--ponto); }
-.texto .identificacao li { margin-top: 8px; }
-.texto .identificacao span { display: inline-block; min-width: 92px; font-weight: 700; }
+.texto .identificacao li { display: grid; grid-template-columns: 92px minmax(0, 1fr); column-gap: 8px; margin-top: 8px; }
+.texto .identificacao__rotulo { font-weight: 700; }
+.texto .identificacao__valor { min-width: 0; overflow-wrap: anywhere; }
+.sem-quebra { white-space: nowrap; }
 .texto small { color: var(--tinta-2); }
 .texto details { margin-top: 14px; }
 .texto summary { min-height: 32px; font-weight: 700; cursor: pointer; }
@@ -419,10 +445,10 @@ html.menu-aberto { overflow: hidden; }
 .rod__frase { margin-top: 14px; max-width: 34ch; color: #D5DDEA; }
 .rod__col { display: grid; align-content: start; justify-items: start; }
 .rod__titulo { margin: 0 0 6px; font-family: var(--letra); font-size: .8125rem; font-weight: 700; line-height: 1.4; letter-spacing: .14em; text-transform: uppercase; color: var(--ceu); }
-.rod__col a { display: inline-flex; align-items: center; min-height: 40px; }
+.rod__col a { display: inline-flex; align-items: center; min-height: 44px; }
 .rod__col--nav a { font-family: var(--serifa); font-size: 1.0625rem; font-weight: 500; }
 .rod__col--nav a:hover { text-decoration-line: underline; text-decoration-color: var(--rosa); text-decoration-thickness: 2px; text-underline-offset: 6px; }
-.rod__col--redes a { gap: 8px; min-height: 44px; font-weight: 700; }
+.rod__col--redes a { gap: 8px; font-weight: 700; }
 .rod__col--redes .icone { color: var(--ceu); }
 .rod__col--redes a:hover span { text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 699px) {
