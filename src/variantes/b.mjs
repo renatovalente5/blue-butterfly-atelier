@@ -1,8 +1,8 @@
 // Proposta B — «Bastidor». Capa com o vídeo da costura a ecrã inteiro e o texto ao centro, em baixo; cabeçalho com o
 // logótipo ao centro (menu à esquerda, pedido à direita; no computador «Peças · Sobre» à esquerda); categorias em
 // círculos com um pesponto cor-de-rosa à volta, como bastidores; peças em fotografias inteiras (4:5); loja com as
-// categorias numa coluna à esquerda; ficha com as miniaturas ao lado; rodapé azul-noite com o logótipo assinado
-// («by Carina Duarte») e a frase à esquerda e as colunas «Atelier» e «Contactos» ao lado.
+// categorias numa coluna à esquerda; ficha com as miniaturas ao lado; rodapé azul-noite com o logótipo vertical
+// (a borboleta em cima e «by Carina Duarte») e a frase à esquerda, e as colunas «Atelier» e «Contactos» ao lado.
 // Letras: Literata (títulos) e Cabin (texto).
 import {
   LOJA, CATEGORIAS, PECAS, esc, url, img, video, icone, logo, FORA, whatsappUrl, instagramUrl,
@@ -64,7 +64,7 @@ function rodape() {
   return `<footer class="rod">
   <div class="rod__dentro">
     <div class="rod__marca-col">
-      <a class="rod__marca" href="${url('/')}" aria-label="Blue Butterfly Atelier, início">${logo('assinatura', { classe: 'rod__logo', branco: true })}</a>
+      <a class="rod__marca" href="${url('/')}" aria-label="Blue Butterfly Atelier, início">${logo('vertical', { classe: 'rod__logo', branco: true })}</a>
       <p class="rod__frase">${esc(LOJA.frase)}</p>
     </div>
     <nav class="rod__col rod__col--nav" aria-labelledby="rod-atelier">

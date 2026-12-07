@@ -12,8 +12,7 @@ const WEBSITES = process.env.WEBSITES_DIR || join(process.env.HOME, 'Websites');
 const { chromium } = await import(process.env.PLAYWRIGHT || join(WEBSITES, 'carimbo/node_modules/playwright/index.mjs'));
 
 for (const f of ['simbolo.svg', 'simbolo-simples.svg', 'logo-horizontal.svg', 'logo-horizontal-branco.svg', 'logo-linha.svg',
-  'logo-linha-branco.svg', 'logo-vertical.svg', 'logo-vertical-branco.svg', 'logo-assinatura.svg', 'logo-assinatura-branco.svg',
-]) copyFileSync(join(ORIGEM, f), join(DESTINO, f));
+  'logo-linha-branco.svg', 'logo-vertical.svg', 'logo-vertical-branco.svg']) copyFileSync(join(ORIGEM, f), join(DESTINO, f));
 // o favicon em SVG: o símbolo simples (sem pesponto, que a 16 px é ruído)
 copyFileSync(join(ORIGEM, 'simbolo-simples.svg'), join(DESTINO, 'favicon.svg'));
 

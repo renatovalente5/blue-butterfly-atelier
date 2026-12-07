@@ -36,7 +36,6 @@ small{display:block;font-size:11px;color:#999;margin-top:4px}
 <div class="f noite">
   ${em('logo-horizontal-branco.svg', 'height:56px;width:max-content')}
   ${em('logo-vertical-branco.svg', 'width:260px')}
-  <div>${em('logo-assinatura-branco.svg', 'height:76px;width:max-content')}<small style="color:#D5DDEA">rodapé (76 px)</small></div>
 </div>`;
 writeFileSync(join(AQUI, 'saida/previa.html'), html);
 const b = await chromium.launch();
