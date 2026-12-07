@@ -1,6 +1,6 @@
-// Ajudas partilhadas pelas três propostas (A, B e C): endereços, imagens, vídeos, ícones e contactos.
-// O build.mjs chama configurar() antes de cada proposta: `raiz` é onde estão os assets (comuns às três) e `base` é
-// onde ficam as páginas desta proposta (a raiz na A; /propostas/b e /propostas/c nas outras).
+// Ajudas do gerador: endereços, imagens, vídeos, ícones e contactos.
+// O build.mjs chama configurar() antes de gerar: `raiz` é onde estão os assets e `base` é onde ficam as páginas
+// (as duas iguais: a raiz do site, ou /blue-butterfly-atelier no GitHub Pages).
 import { readFileSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';

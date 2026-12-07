@@ -27,8 +27,6 @@
   --seccao: clamp(56px, 8vw, 112px);
   --cab: 64px;
   --raio: 10px;
-  /* arco: meia-circunferência em cima numa fotografia 4:5, cantos de 16 px em baixo */
-  --arco: 50% 50% 16px 16px / 40% 40% 16px 16px;
   /* pesponto cor-de-rosa */
   --pesponto: repeating-linear-gradient(90deg, var(--rosa) 0 8px, transparent 8px 14px);
 }
@@ -195,15 +193,15 @@ html.menu-aberto { overflow: hidden; }
   @keyframes rodar { to { transform: rotate(360deg); } }
 }
 
-/* cartões das peças: fotografia em arco, nome, categoria */
+/* cartões das peças: fotografia quadrada, nome, categoria (fina, para contrastar com o nome) */
 .cartao { display: grid; gap: 4px; min-width: 0; text-decoration: none; }
-.cartao__foto { display: block; aspect-ratio: 4 / 5; border-radius: var(--arco); overflow: hidden; isolation: isolate; background: var(--areia); margin-bottom: 10px; }
+.cartao__foto { display: block; aspect-ratio: 1; border-radius: var(--raio); overflow: hidden; isolation: isolate; background: var(--areia); margin-bottom: 10px; }
 .cartao__foto picture, .cartao__foto img { width: 100%; height: 100%; }
 .cartao__foto img { object-fit: cover; transition: transform .6s; }
 .cartao:hover .cartao__foto img { transform: scale(1.04); }
 .cartao__nome { font-family: var(--serifa); font-size: 1.0625rem; font-weight: 500; line-height: 1.3; }
 .cartao:hover .cartao__nome { text-decoration-line: underline; text-decoration-color: var(--rosa); text-decoration-thickness: 2px; text-underline-offset: 4px; }
-.cartao__cat { font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--tinta-2); }
+.cartao__cat { font-size: .875rem; font-weight: 400; color: var(--tinta-2); }
 
 /* a fila dos destaques, com setas de texto no computador */
 .fila__topo { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: clamp(20px, 3vw, 36px); }
@@ -319,11 +317,11 @@ html.menu-aberto { overflow: hidden; }
 .pedido-lista { border-top: 1.5px dashed var(--ponto); }
 .linha { display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 14px 18px; padding-block: 22px; border-bottom: 1.5px dashed var(--ponto); }
 @media (min-width: 700px) { .linha { grid-template-columns: 104px minmax(0, 1fr); gap: 16px 24px; } }
-.linha__foto { display: block; aspect-ratio: 4 / 5; border-radius: var(--arco); overflow: hidden; background: var(--areia); }
+.linha__foto { display: block; aspect-ratio: 1; border-radius: 8px; overflow: hidden; background: var(--areia); }
 .linha__foto img { width: 100%; height: 100%; object-fit: cover; }
 .linha__nome { display: inline-flex; align-items: center; min-height: 28px; font-family: var(--serifa); font-size: 1.1875rem; font-weight: 600; line-height: 1.25; text-decoration: none; }
 .linha__nome:hover { text-decoration: underline; text-underline-offset: 4px; }
-.linha__cat { display: block; font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--tinta-2); }
+.linha__cat { display: block; font-size: .875rem; font-weight: 400; color: var(--tinta-2); }
 .linha__rotulo { display: block; margin-top: 12px; font-size: .875rem; font-weight: 700; color: var(--tinta-2); }
 .linha__lado { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; margin-top: 12px; }
 .campo { display: block; width: 100%; margin-top: 6px; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--contorno); background: #fff; color: var(--tinta); line-height: 1.4; resize: vertical; }
@@ -365,7 +363,7 @@ html.menu-aberto { overflow: hidden; }
 .contactos small { font-size: .8125rem; color: var(--tinta-2); }
 .atelier { display: grid; grid-auto-flow: column; grid-auto-columns: 64%; gap: 16px; overflow-x: auto; overflow-y: hidden; position: relative; scroll-snap-type: x mandatory; scrollbar-width: none; margin-inline: calc(-1 * var(--margem)); padding-inline: var(--margem); scroll-padding-inline: var(--margem); }
 .atelier::-webkit-scrollbar { display: none; }
-.atelier li { scroll-snap-align: start; aspect-ratio: 4 / 5; border-radius: var(--arco); overflow: hidden; background: var(--areia); }
+.atelier li { scroll-snap-align: start; aspect-ratio: 1; border-radius: var(--raio); overflow: hidden; background: var(--areia); }
 .atelier picture, .atelier img { width: 100%; height: 100%; }
 .atelier img { object-fit: cover; }
 @media (min-width: 700px) { .atelier { grid-auto-flow: row; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px; overflow: visible; margin-inline: 0; padding-inline: 0; } }
@@ -409,13 +407,6 @@ html.menu-aberto { overflow: hidden; }
 .rod__legais a { display: inline-flex; align-items: center; min-height: 24px; }
 .rod__legais a:hover { text-decoration: underline; text-underline-offset: 3px; }
 
-/* ——— a barra das propostas (só na pré-visualização) ——— */
-.propostas { position: fixed; left: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 50; display: flex; align-items: center; gap: 2px; padding: 4px 4px 4px 12px; border-radius: 10px; background: rgba(36, 48, 74, .95); color: #fff; font-size: .75rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; box-shadow: 0 8px 24px rgba(18, 24, 38, .22); transition: opacity .2s, visibility .2s; }
-.propostas span { margin-right: 6px; }
-.propostas a { display: inline-grid; place-items: center; width: 32px; height: 32px; border-radius: 7px; color: #fff; font-family: var(--serifa); font-size: .9375rem; letter-spacing: 0; text-decoration: none; }
-.propostas a[aria-current] { background: #fff; color: var(--tinta); }
-.propostas.no-fim { opacity: 0; visibility: hidden; pointer-events: none; }
-html.menu-aberto .propostas { display: none; }
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition-duration: .01ms !important; animation: none !important; scroll-behavior: auto !important; }

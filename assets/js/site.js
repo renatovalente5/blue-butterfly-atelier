@@ -1,5 +1,4 @@
-/* Blue Butterfly Atelier — o comportamento comum às três propostas (cada uma tem o seu HTML e o seu CSS; o que aqui
-   se faz liga-se por atributos data-*). */
+/* Blue Butterfly Atelier — o comportamento das páginas (liga-se ao HTML por atributos data-*). */
 (function () {
   'use strict';
   var $ = function (s, r) { return (r || document).querySelector(s); };
@@ -143,19 +142,4 @@
     trocar(a.href, true);
   });
   window.addEventListener('popstate', function () { if (painel) trocar(location.href, false); });
-
-  // ——— a barra das propostas (só na pré-visualização): sai de cena quando chega à última linha do rodapé ———
-  var barra = $('[data-propostas]');
-  var base = $('[data-rodape-base]');
-  if (barra && base) {
-    var conta = function () {
-      var r = base.getBoundingClientRect();
-      var descanso = window.innerHeight - barra.offsetHeight - (parseFloat(getComputedStyle(barra).bottom) || 0);
-      barra.classList.toggle('no-fim', r.bottom > descanso && r.top < window.innerHeight);
-    };
-    window.addEventListener('scroll', conta, { passive: true });
-    window.addEventListener('resize', conta);
-    if ('ResizeObserver' in window) new ResizeObserver(conta).observe(document.body);
-    conta();
-  }
 })();

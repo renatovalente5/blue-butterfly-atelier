@@ -1,11 +1,5 @@
-// O que as três propostas partilham no HTML: o <head>, a barra das propostas e o catálogo do pedido.
+// O HTML comum às páginas: o <head>, os atributos do <html> e o catálogo do pedido.
 import { LOJA, CATEGORIAS, PECAS, CFG, esc, url, asset, absoluto, imgUrl, urlPeca, categoria, preloadPoster } from './util.mjs';
-
-export const PROPOSTAS = [
-  { id: 'a', nome: 'A' },
-  { id: 'b', nome: 'B' },
-  { id: 'c', nome: 'C' },
-];
 
 /**
  * O <head> de uma página.
@@ -46,18 +40,6 @@ ${pagina.capa ? preloadPoster(pagina.capa) : ''}
 /** Os atributos do <html> (o pedido.js lê daqui o WhatsApp e o Instagram). */
 export const atributosHtml = (classe = '') => `lang="pt-PT" class="v-${CFG.variante}${classe ? ' ' + classe : ''}" data-whatsapp="${esc(LOJA.whatsapp)}" data-instagram="${esc(LOJA.instagram)}"`;
 
-/** A barra das propostas (só na pré-visualização): leva à MESMA página nas outras propostas. */
-export function barraPropostas(caminho) {
-  if (caminho.endsWith('.html')) caminho = '/';
-  const links = PROPOSTAS.map((p) => {
-    const destino = `${CFG.raiz}${p.id === 'a' ? '' : `/propostas/${p.id}`}${caminho}`;
-    return p.id === CFG.variante
-      ? `<a href="${esc(destino)}" aria-current="page">${p.nome}</a>`
-      : `<a href="${esc(destino)}">${p.nome}</a>`;
-  }).join('');
-  return `<nav class="propostas" data-propostas aria-label="Propostas de site"><span>Proposta</span>${links}</nav>`;
-}
-
 /** O catálogo que a página do pedido usa para desenhar a lista (nome, fotografia, ligação). */
 export function catalogoJson() {
   const c = {};
@@ -67,6 +49,7 @@ export function catalogoJson() {
       categoria: categoria(p.categoria).nome,
       personalizar: (p.personalizar || []).join(', '),
       foto: imgUrl(p.fotos[0], 360),
+      ...(p.foco ? { foco: p.foco } : {}), // o enquadramento da fotografia no quadrado
       url: urlPeca(p),
       link: absoluto(urlPeca(p)),
     };

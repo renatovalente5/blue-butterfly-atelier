@@ -1,5 +1,5 @@
-// Capturas e verificações de uma proposta, no Chrome (o vídeo H.264 só toca no Chrome verdadeiro).
-// Uso: node scripts/capturas.mjs <a|b|c> [origem=http://127.0.0.1:8986] [pasta=_cliente/capturas]
+// Capturas e verificações do site, no Chrome (o vídeo H.264 só toca no Chrome verdadeiro).
+// Uso: node scripts/capturas.mjs [prefixo=site] [origem=http://127.0.0.1:8986] [pasta=_cliente/capturas]
 // O Playwright vem de $WEBSITES_DIR/carimbo (por omissão ~/Websites/carimbo).
 import os from 'node:os';
 import path from 'node:path';
@@ -8,10 +8,10 @@ import fs from 'node:fs';
 const WEBSITES = process.env.WEBSITES_DIR || path.join(os.homedir(), 'Websites');
 const { chromium } = await import(path.join(WEBSITES, 'carimbo/node_modules/playwright/index.mjs'));
 
-const variante = process.argv[2] || 'a';
+const variante = process.argv[2] || 'site'; // só dá o nome aos ficheiros
 const origem = process.argv[3] || 'http://127.0.0.1:8986';
 const pasta = process.argv[4] || '_cliente/capturas';
-const base = variante === 'a' ? '/' : `/propostas/${variante}/`;
+const base = '/';
 fs.mkdirSync(pasta, { recursive: true });
 
 const PAGINAS = {

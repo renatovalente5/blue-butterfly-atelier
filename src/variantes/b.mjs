@@ -7,7 +7,7 @@ import {
   LOJA, CATEGORIAS, PECAS, esc, url, img, video, icone, logo, FORA, whatsappUrl, instagramUrl,
   urlPeca, urlCategoria, categoria, pecasDe, altDe,
 } from '../util.mjs';
-import { cabeca, atributosHtml, barraPropostas, catalogoJson } from '../comum.mjs';
+import { cabeca, atributosHtml, catalogoJson } from '../comum.mjs';
 import { contactos } from '../textos.mjs';
 import { livroReclamacoes } from '../../legal-comum/index.mjs';
 
@@ -70,7 +70,7 @@ function rodape() {
     </div>
     <nav class="rod__nav" aria-label="Rodapé"><a href="${url('/pecas/')}">Peças</a><a href="${url('/sobre/')}">Sobre mim</a><a href="${url('/pedido/')}">Como encomendar</a></nav>
   </div>
-  <div class="rod__base" data-rodape-base>
+  <div class="rod__base">
     <span class="rod__copy">© ${ANO} ${esc(LOJA.nome)}</span>
     <span class="rod__legais"><a href="${url('/termos/')}">Termos</a><a href="${url('/privacidade/')}">Privacidade</a>${livroReclamacoes({ variante: 'discreto', icone: false, classe: 'rod__livro' })}</span>
   </div>
@@ -91,7 +91,6 @@ ${pagina.corpo}
 </main>
 ${rodape()}
 <p class="sr" data-pedido-aviso role="status" aria-live="polite"></p>
-${barraPropostas(pagina.caminho)}
 </body>
 </html>`;
 }
@@ -99,7 +98,7 @@ ${barraPropostas(pagina.caminho)}
 // ——— peças ———
 function cartao(p, { sizes = '(min-width: 1100px) 280px, (min-width: 700px) 30vw, 46vw' } = {}) {
   return `<a class="cartao" href="${urlPeca(p)}">
-  <span class="cartao__foto">${img(p.fotos[0], { alt: '', sizes })}</span>
+  <span class="cartao__foto">${img(p.fotos[0], { alt: '', sizes, atributos: p.foco ? `style="object-position: ${esc(p.foco)}"` : '' })}</span>
   <span class="cartao__nome">${esc(p.nome)}</span>
   <span class="cartao__cat">${esc(categoria(p.categoria).nome)}</span>
 </a>`;

@@ -94,7 +94,7 @@
       $$('[data-campo="categoria"]', no).forEach(function (s) { s.textContent = p.categoria; });
       $$('[data-campo="personalizar"]', no).forEach(function (s) { s.textContent = p.personalizar ? 'Personalizar: ' + p.personalizar : ''; });
       var f = $('[data-campo="foto"]', no);
-      if (f) { f.src = p.foto; f.alt = ''; }
+      if (f) { f.src = p.foto; f.alt = ''; f.style.objectPosition = p.foco || ''; }
       var q = $('[data-campo="qtd"]', no);
       if (q) q.textContent = String(l.qtd || 1);
       var menosB = $('[data-acao="menos"]', no);

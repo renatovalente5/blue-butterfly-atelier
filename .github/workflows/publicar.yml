@@ -1,8 +1,6 @@
-# As três propostas do site da Blue Butterfly Atelier no GitHub Pages, para a Carina escolher:
-#   https://renatovalente5.github.io/blue-butterfly-atelier/              A «Linha»
-#   https://renatovalente5.github.io/blue-butterfly-atelier/propostas/b/  B «Bastidor»
-#   https://renatovalente5.github.io/blue-butterfly-atelier/propostas/c/  C «Retalho»
-# Pré-visualização: noindex e robots.txt fechado. Sem preços nem pagamentos (as encomendas seguem pelo WhatsApp).
+# O site da Blue Butterfly Atelier no GitHub Pages: https://renatovalente5.github.io/blue-butterfly-atelier/
+# Desenho «Bastidor» (a proposta B, escolhida a 7 dez 2026). Pré-visualização: noindex e robots.txt fechado.
+# Sem preços nem pagamentos (as encomendas seguem pelo WhatsApp).
 name: Publicar
 
 on:
@@ -46,8 +44,8 @@ jobs:
       - name: Conferir o que sai
         run: |
           set -euo pipefail
-          for f in _site/index.html _site/404.html _site/pecas/index.html _site/pedido/index.html _site/termos/index.html \
-                   _site/propostas/b/index.html _site/propostas/b/pecas/index.html _site/propostas/c/index.html _site/propostas/c/pecas/index.html; do
+          for f in _site/index.html _site/404.html _site/pecas/index.html _site/pecas/bebe/index.html _site/peca/estojo-raposa/index.html \
+                   _site/pedido/index.html _site/sobre/index.html _site/termos/index.html _site/privacidade/index.html; do
             test -f "$f" || { echo "FALTA $f"; exit 1; }
           done
           grep -q 'name="robots" content="noindex' _site/index.html || { echo "a pré-visualização tem de ser noindex"; exit 1; }

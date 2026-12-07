@@ -1,4 +1,4 @@
-// As páginas legais (iguais nas três propostas; cada proposta veste-as com o seu desenho).
+// As páginas legais (o desenho veste-as com o seu HTML).
 // Os dados de quem vende vêm de content/loja.json › empresa: o que a Carina ainda não deu aparece
 // «[por confirmar: …]» (o site está em noindex até lá). Os textos da lei vêm da legal-comum.
 // Regras do Renato: a identificação NÃO vai no rodapé (vai nos Termos e na Privacidade); o Livro de Reclamações só

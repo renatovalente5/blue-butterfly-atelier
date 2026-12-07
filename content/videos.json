@@ -1,20 +1,4 @@
 {
- "capa-bordado": {
-  "w": 720,
-  "h": 1280,
-  "paisagem": {
-   "w": 1280,
-   "h": 720
-  }
- },
- "capa-carina": {
-  "w": 720,
-  "h": 1280,
-  "paisagem": {
-   "w": 1280,
-   "h": 720
-  }
- },
  "capa-costura": {
   "w": 720,
   "h": 1280,
