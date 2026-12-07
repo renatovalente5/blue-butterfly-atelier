@@ -10,7 +10,7 @@ import { cpSync, existsSync, mkdirSync, readFileSync, readdirSync, rmSync, statS
 import { dirname, join } from 'node:path';
 import { procurarFrasesProibidas } from '../legal-comum/index.mjs';
 import * as R from './lib/regras.mjs';
-import { RAIZ_PROJETO, LOJA, CATALOGO, CATEGORIAS, INICIO, SOBRE, COMO, FOTOS, PRODUTOS, PECAS, esconderPecas, configurar, ficheirosDeImagem } from './util.mjs';
+import { RAIZ_PROJETO, LOJA, CATALOGO, CATEGORIAS, INICIO, SOBRE, COMO, FOTOS, PRODUTOS, PECAS, IMAGENS, esconderPecas, configurar, ficheirosDeImagem } from './util.mjs';
 import { paginasLegais } from './textos.mjs';
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, ...v] = a.replace(/^--/, '').split('='); return [k, v.join('=')]; }));
@@ -46,6 +46,15 @@ mkdirSync(saida, { recursive: true });
 cpSync(join(RAIZ_PROJETO, 'assets'), join(saida, 'assets'), { recursive: true });
 mkdirSync(join(saida, 'img'));
 for (const f of ficheirosDeImagem()) cpSync(join(RAIZ_PROJETO, '.cache/imagens', f), join(saida, 'img', f));
+// As miniaturas do painel (backoffice.bluebutterflyatelier.pt), com nomes que não mudam (nenhuma página as usa):
+//   assets/painel/fotos/<nome>.webp      a fotografia pequena (a primeira largura, 360 px)
+//   assets/painel/grandes/<nome>.webp    a do meio (720 px: a janela de cada fotografia e o enquadramento dos círculos)
+for (const pasta of ['fotos', 'grandes']) mkdirSync(join(saida, 'assets/painel', pasta), { recursive: true });
+for (const [nome, m] of Object.entries(IMAGENS)) {
+  const w = m.larguras;
+  cpSync(join(RAIZ_PROJETO, '.cache/imagens', `${nome}-${m.resumo}-${w[0]}.webp`), join(saida, 'assets/painel/fotos', `${nome}.webp`));
+  cpSync(join(RAIZ_PROJETO, '.cache/imagens', `${nome}-${m.resumo}-${w[Math.min(1, w.length - 1)]}.webp`), join(saida, 'assets/painel/grandes', `${nome}.webp`));
+}
 
 const escrever = (caminho, html) => {
   const f = join(saida, caminho.endsWith('.html') ? caminho : join(caminho, 'index.html'));
