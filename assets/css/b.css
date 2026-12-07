@@ -392,15 +392,14 @@ html.menu-aberto { overflow: hidden; }
 .texto pre { padding: 16px; border-radius: 8px; border: 1px solid var(--fio); background: #FBF8F2; font: inherit; font-size: .9375rem; white-space: pre-wrap; }
 .por-confirmar { padding: 1px 6px; border-radius: 6px; background: #FFF0C2; color: #5C4300; font-weight: 700; }
 
-/* ——— rodapé: azul-noite; à esquerda o logótipo vertical (a borboleta em cima e «by Carina Duarte») e a frase, ao
-   lado as colunas «Atelier» e «Contactos» com títulos cor de céu (no telemóvel, as duas colunas lado a lado por baixo
-   do logótipo) ——— */
+/* ——— rodapé: azul-noite; à esquerda o logótipo assinado e a frase, ao lado as colunas «Atelier» e «Contactos»
+   com títulos cor de céu (no telemóvel, as duas colunas lado a lado por baixo do logótipo) ——— */
 .rod { padding-top: clamp(56px, 7vw, 88px); background: var(--noite); color: #E8EDF5; }
 .rod a { color: #fff; text-decoration: none; }
 .rod :focus-visible { outline-color: #fff; }
 .rod__dentro { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 36px 32px; width: min(100% - 2 * var(--margem), var(--largura)); margin-inline: auto; }
 .rod__marca { display: inline-block; }
-.rod__logo { display: block; height: 124px; width: auto; }
+.rod__logo { display: block; height: 76px; width: auto; }
 .rod__frase { margin-top: 14px; max-width: 34ch; color: #D5DDEA; }
 .rod__col { display: grid; align-content: start; justify-items: start; }
 .rod__titulo { margin: 0 0 6px; font-family: var(--letra); font-size: .8125rem; font-weight: 700; line-height: 1.4; letter-spacing: .14em; text-transform: uppercase; color: var(--ceu); }
