@@ -49,7 +49,6 @@ export function catalogoJson() {
       categoria: categoria(p.categoria).nome,
       personalizar: (p.personalizar || []).join(', '),
       foto: imgUrl(p.fotos[0], 360),
-      ...(p.foco ? { foco: p.foco } : {}), // o enquadramento da fotografia no quadrado
       url: urlPeca(p),
       link: absoluto(urlPeca(p)),
     };

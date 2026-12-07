@@ -62,7 +62,7 @@ function cabecalho(pagina) {
 function rodape() {
   return `<footer class="rod">
   <div class="rod__dentro">
-    <a class="rod__marca" href="${url('/')}" aria-label="Blue Butterfly Atelier, início">${logo('vertical', { classe: 'rod__logo' })}</a>
+    <a class="rod__marca" href="${url('/')}" aria-label="Blue Butterfly Atelier, início">${logo('vertical', { classe: 'rod__logo', branco: true })}</a>
     <p class="rod__frase">${esc(LOJA.frase)}</p>
     <div class="rod__redes">
       <a href="${instagramUrl()}" ${FORA}>${icone('instagram')}<span>Instagram</span></a>
@@ -98,7 +98,7 @@ ${rodape()}
 // ——— peças ———
 function cartao(p, { sizes = '(min-width: 1100px) 280px, (min-width: 700px) 30vw, 46vw' } = {}) {
   return `<a class="cartao" href="${urlPeca(p)}">
-  <span class="cartao__foto">${img(p.fotos[0], { alt: '', sizes, atributos: p.foco ? `style="object-position: ${esc(p.foco)}"` : '' })}</span>
+  <span class="cartao__foto">${img(p.fotos[0], { alt: '', sizes })}</span>
   <span class="cartao__nome">${esc(p.nome)}</span>
   <span class="cartao__cat">${esc(categoria(p.categoria).nome)}</span>
 </a>`;
