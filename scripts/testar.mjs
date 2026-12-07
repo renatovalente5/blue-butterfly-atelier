@@ -42,7 +42,9 @@ conferir(!/^\s*import\b|^\s*export\s+(\*|\{[^}]*\})\s+from\b|\brequire\(|\bimpor
 const chaves = (c) => R.problemas(c).map((p) => `${p.classe} ${p.chave}`);
 const tem = (c, linha) => chaves(c).includes(linha);
 const base = copia(conteudo);
-const umaPeca = Object.keys(base.produtos).find((id) => R.noSite(base.produtos[id]));
+// uma peça no site (se a Carina as tirar todas, a primeira, posta no site só aqui)
+const umaPeca = Object.keys(base.produtos).find((id) => R.noSite(base.produtos[id])) ?? Object.keys(base.produtos)[0];
+base.produtos[umaPeca] = { ...base.produtos[umaPeca], publicado: true };
 const umaCat = base.catalogo.categorias[0].id;
 
 // o enquadramento de uma fotografia num círculo
@@ -76,7 +78,13 @@ conferir(![{ foco: '101% 0%' }, { foco: '50%' }, { foco: '50% 50% ' }, { foco: 5
 { const c = copia(base); c.loja.telefone = '12345'; conferir(tem(c, 'bloqueia loja:telefone'), 'o telefone tem 9 algarismos'); }
 { const c = copia(base); c.loja.instagram = '@bluebutterflyatelier'; conferir(tem(c, 'bloqueia loja:instagram'), 'o Instagram vai sem @'); }
 { const c = copia(base); c.loja.empresa.nif = '1234'; conferir(tem(c, 'bloqueia loja:empresa:nif'), 'o NIF tem 9 algarismos'); }
-conferir(R.problemasDeProducao(base.loja).some((p) => p.chave === 'loja:legal'), 'em produção, faltam hoje os dados legais (a Carina ainda não os deu)');
+// o que a lei pede em produção, em casos feitos aqui (os dados legais de hoje mudam no painel)
+{
+  const sem = { ...copia(base.loja), empresa: { nome: '', nif: '', morada: '', email: '' } };
+  const com = { ...copia(base.loja), empresa: { nome: 'Nome', nif: '123456789', morada: 'Rua, 1', email: 'a@exemplo.pt' }, emailPorConfirmar: false };
+  conferir(R.problemasDeProducao(sem).some((p) => p.chave === 'loja:legal') && R.problemasDeProducao({ ...com, emailPorConfirmar: true }).some((p) => p.chave === 'loja:email')
+    && !R.problemasDeProducao(com).length, 'em produção, sem os dados legais ou com o email por confirmar, a publicação pára; com eles, não');
+}
 
 // cada problema diz o ecrã do painel onde se corrige
 {

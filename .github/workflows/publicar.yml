@@ -68,7 +68,9 @@ jobs:
           set -euo pipefail
           SITE="$(node scripts/endereco.mjs site)"
           BASE="$(node scripts/endereco.mjs base)"
-          for f in _site/index.html _site/404.html _site/pecas/index.html _site/pecas/bebe/index.html _site/peca/estojo-raposa/index.html \
+          # Nenhuma peça pelo nome: qualquer uma pode sair do site («No site» desligado no painel), e o gerador
+          # já confere que cada ligação das páginas existe.
+          for f in _site/index.html _site/404.html _site/pecas/index.html _site/pecas/bebe/index.html \
                    _site/pedido/index.html _site/sobre/index.html _site/termos/index.html _site/privacidade/index.html; do
             test -f "$f" || { echo "FALTA $f"; exit 1; }
           done
