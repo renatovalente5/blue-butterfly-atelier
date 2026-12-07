@@ -1,0 +1,7 @@
+[
+  { "id": "bebe", "nome": "Bebé", "frase": "Naninhas, mantinhas, babetes e malas de maternidade, com o nome bordado.", "foto": "naninha-1" },
+  { "id": "criancas", "nome": "Crianças", "frase": "Mochilas, lancheiras, estojos e roupa bordada para a escola e para brincar.", "foto": "estojo-raposa-1" },
+  { "id": "acessorios", "nome": "Acessórios", "frase": "Porta-moedas, necessaires e carteiras em tecidos escolhidos a dedo.", "foto": "porta-moedas-1" },
+  { "id": "presentes", "nome": "Presentes", "frase": "Bordados com nomes, datas e frases para quem é especial.", "foto": "bastidor-1" },
+  { "id": "empresas", "nome": "Empresas", "frase": "Fardas e toalhas com o logótipo da sua marca.", "foto": "fardas-1" }
+]

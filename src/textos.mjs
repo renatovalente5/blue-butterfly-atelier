@@ -1,0 +1,78 @@
+// As páginas legais (iguais nas três propostas; cada proposta veste-as com o seu desenho).
+// Os dados de quem vende vêm de content/loja.json › empresa: o que a Carina ainda não deu aparece
+// «[por confirmar: …]» (o site está em noindex até lá). Os textos da lei vêm da legal-comum.
+// Regras do Renato: a identificação NÃO vai no rodapé (vai nos Termos e na Privacidade); o Livro de Reclamações só
+// no rodapé, discreto; a morada e o «a lei obriga» não se pedem à cliente antes de ela pagar o site.
+import {
+  LIVRE_RESOLUCAO, SEM_LIVRE_RESOLUCAO_PERSONALIZADO, FORMULARIO_LIVRE_RESOLUCAO, COMO_SE_FAZ_A_ENCOMENDA,
+  textoGarantia, ralHtml, destinatariosHtml, direitosHtml, LIVRO_URL,
+} from '../legal-comum/index.mjs';
+import { LOJA, esc, url, FORA, porConfirmar, instagramDM, whatsappUrl, telefoneLegivel } from './util.mjs';
+
+const valor = (v, falta) => (typeof v === 'string' && v.trim() ? esc(v.trim()) : porConfirmar(falta));
+const paragrafos = (t) => t.split('\n\n').map((x) => `<p>${esc(x)}</p>`).join('');
+
+export function paginasLegais() {
+  const e = LOJA.empresa;
+  const email = e.email || LOJA.email;
+  const emailHtml = `<a href="mailto:${esc(email)}">${esc(email)}</a>`;
+  const identificacao = `<ul class="identificacao">
+  <li><span>Nome</span> ${valor(e.nome, 'nome de quem vende')}</li>
+  <li><span>NIF</span> ${valor(e.nif, 'NIF')}</li>
+  <li><span>Morada</span> ${valor(e.morada, 'morada')}</li>
+  <li><span>Email</span> ${emailHtml}</li>
+  <li><span>WhatsApp</span> <a href="${whatsappUrl()}" ${FORA}>${esc(telefoneLegivel())}</a> <small>(chamada para a rede móvel nacional)</small></li>
+</ul>`;
+  const prazo = LOJA.prazo ? esc(LOJA.prazo) : porConfirmar('prazo habitual');
+  const entrega = LOJA.entrega ? esc(LOJA.entrega) : porConfirmar('formas de entrega e portes');
+
+  return [
+    {
+      caminho: '/termos/', titulo: 'Termos e condições', frase: 'As condições das encomendas feitas pelo site.',
+      descricao: 'Termos e condições das encomendas da Blue Butterfly Atelier.',
+      html: `
+<h2>1. Quem vende</h2>
+${identificacao}
+<h2>2. Como se faz a encomenda</h2>
+${COMO_SE_FAZ_A_ENCOMENDA({ canal: 'whatsapp', urlTermos: url('/termos/') })}
+<h2>3. Preços</h2>
+<p>As peças são feitas por encomenda e o preço depende da personalização. O preço de cada peça, com os impostos incluídos, e os portes estão no resumo que lhe envio antes de confirmar.</p>
+<h2>4. Peças personalizadas</h2>
+<p>Cada peça é feita com o tecido, as cores e o texto que escolher. Os nomes e as frases são bordados exatamente como ficarem escritos no resumo da encomenda.</p>
+<h2>5. Prazos e entrega</h2>
+<p>Prazo: ${prazo}. Entrega: ${entrega}.</p>
+<h2>6. Direito de livre resolução</h2>
+<p>${esc(LIVRE_RESOLUCAO)}</p>
+<p>${esc(SEM_LIVRE_RESOLUCAO_PERSONALIZADO)}</p>
+<details class="formulario-lr"><summary>Formulário de livre resolução</summary><pre>${esc(FORMULARIO_LIVRE_RESOLUCAO)}</pre></details>
+<h2>7. Garantia</h2>
+${paragrafos(textoGarantia({ feitoAMao: true }))}
+<h2>8. Litígios e reclamações</h2>
+${ralHtml({ ambito: 'nacional' })}
+<p>Pode também usar o <a href="${LIVRO_URL}" ${FORA}>Livro de Reclamações Eletrónico</a>.</p>`,
+    },
+    {
+      caminho: '/privacidade/', titulo: 'Política de privacidade', frase: 'Que dados recebo, para quê, e os seus direitos.',
+      descricao: 'Política de privacidade da Blue Butterfly Atelier.',
+      html: `
+<h2>Quem trata os dados</h2>
+${identificacao}
+<h2>Que dados e para quê</h2>
+<ul>
+  <li><strong>Pedidos e mensagens:</strong> o que me escreve no WhatsApp, no Instagram ou por email (o seu nome, o contacto e o texto das peças), para responder, fazer a encomenda e faturá-la. As encomendas guardam-se 10 anos, como a lei fiscal obriga; as mensagens sem encomenda, 12 meses.</li>
+  <li><strong>A lista do pedido:</strong> as peças que junta ao pedido ficam guardadas só no seu browser (armazenamento local), para não as perder entre páginas. Só me chegam quando envia a mensagem. Não uso cookies nem estatísticas.</li>
+</ul>
+<h2>A quem os damos</h2>
+${destinatariosHtml({ alojamento: 'github-pages', email: 'google', whatsapp: true, instagram: true }, { formato: 'lista' })}
+<h2>Os seus direitos</h2>
+${direitosHtml({ email })}`,
+    },
+  ];
+}
+
+/** Os contactos (na página «Sobre» e no pedido). */
+export const contactos = () => [
+  { nome: 'WhatsApp', texto: telefoneLegivel(), href: whatsappUrl(), icone: 'whatsapp', nota: 'Chamada para a rede móvel nacional' },
+  { nome: 'Instagram', texto: `@${LOJA.instagram}`, href: instagramDM(), icone: 'instagram' },
+  { nome: 'Email', texto: LOJA.email, href: `mailto:${LOJA.email}`, icone: 'email' },
+];

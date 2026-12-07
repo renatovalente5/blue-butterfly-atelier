@@ -1,0 +1,13 @@
+# material da cliente (Instagram, conversas, notas) e capturas: nunca no repositório público
+_cliente/
+# o que se gera
+_site/
+_site-*/
+.cache/
+# as montagens de origem dos vídeos (as que o site usa estão em assets/video/)
+media/videos/
+# letras usadas só para desenhar o logótipo (o site usa os SVG de marca/saida/)
+marca/letras/
+node_modules/
+.DS_Store
+*.tmp
