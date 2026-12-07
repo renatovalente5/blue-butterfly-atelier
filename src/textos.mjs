@@ -44,6 +44,11 @@ export function paginasLegais() {
 </ul>`;
   const prazo = LOJA.prazo ? esc(LOJA.prazo) : porConfirmar('prazo habitual');
   const entrega = LOJA.entrega ? esc(LOJA.entrega) : porConfirmar('formas de entrega e portes');
+  // Sem prazo nem entrega em loja.json, diz-se como funciona (vão no resumo que a Carina envia, como o preço),
+  // em vez de lhos perguntar: o pedido segue pelo WhatsApp e é aí que ela os diz, peça a peça.
+  const prazoEntrega = LOJA.prazo || LOJA.entrega
+    ? `<p>Prazo: ${prazo}. Entrega: ${entrega}.</p>`
+    : '<p>O prazo e a forma de entrega dependem da peça e estão no resumo que lhe envio antes de confirmar.</p>';
 
   return [
     {
@@ -59,7 +64,7 @@ ${COMO_SE_FAZ_A_ENCOMENDA({ canal: 'whatsapp', urlTermos: url('/termos/') })}
 <h2>4. Peças personalizadas</h2>
 <p>Cada peça é feita com o tecido, as cores e o texto que escolher. Os nomes e as frases são bordados exatamente como ficarem escritos no resumo da encomenda.</p>
 <h2>5. Prazos e entrega</h2>
-<p>Prazo: ${prazo}. Entrega: ${entrega}.</p>
+${prazoEntrega}
 <h2>6. Direito de livre resolução</h2>
 <p>${esc(LIVRE_RESOLUCAO)}</p>
 <p>${esc(SEM_LIVRE_RESOLUCAO_PERSONALIZADO)}</p>
