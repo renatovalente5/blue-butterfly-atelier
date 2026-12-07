@@ -110,7 +110,9 @@ html.rolou .cab { box-shadow: 0 1px 0 var(--fio); }
   .cab__nav a { display: inline-flex; align-items: center; min-height: 44px; }
   .cab__nav a:hover, .cab__pedido:hover .cab__pedido-txt { text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 8px; }
   .cab__nav a[aria-current], .cab__pedido[aria-current] .cab__pedido-txt { text-decoration-line: underline; text-decoration-style: dashed; text-decoration-color: var(--rosa); text-decoration-thickness: 2px; text-underline-offset: 8px; }
-  .cab__pedido .icone { display: none; }
+  /* no computador, o cesto ao lado da palavra «Pedido» */
+  .cab__pedido { gap: 8px; }
+  .cab__pedido .icone { width: 20px; height: 20px; }
   .cab__pedido-txt { display: inline; }
   .cab__pedido .conta { position: static; display: inline; min-width: 0; height: auto; padding: 0; border-radius: 0; background: none; color: inherit; font-size: inherit; font-weight: inherit; letter-spacing: .04em; }
   .cab__pedido .conta::before { content: '('; }
