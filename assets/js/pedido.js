@@ -39,33 +39,51 @@
     });
   }
 
-  // ——— «Juntar ao pedido» nas fichas ———
+  // ——— «Juntar ao pedido» nas fichas: com a peça no pedido, o botão dá lugar a «− N no pedido +» ———
+  // O «−» pára no 1 (tirar a peça faz-se na página do pedido, onde está a personalização) e o «+» no 20.
   var aviso = $('[data-pedido-aviso]');
+  function linhaDe(id) { return estado.linhas.find(function (l) { return l.id === id; }); }
   function marcarBotoes() {
-    $$('[data-juntar]').forEach(function (b) {
-      var tem = estado.linhas.some(function (l) { return l.id === b.getAttribute('data-juntar'); });
-      b.classList.toggle('no-pedido', tem);
-      var t = $('[data-juntar-texto]', b);
-      if (t) t.textContent = tem ? (b.getAttribute('data-texto-tem') || 'Juntar outra') : (b.getAttribute('data-texto') || 'Juntar ao pedido');
+    $$('[data-passo]').forEach(function (g) {
+      var id = g.getAttribute('data-passo');
+      var l = linhaDe(id);
+      var n = l ? (l.qtd || 1) : 0;
+      g.hidden = !l;
+      $$('[data-juntar]').forEach(function (b) { if (b.getAttribute('data-juntar') === id) b.hidden = !!l; });
+      var conta = $('[data-passo-n]', g);
+      if (conta) conta.textContent = String(n);
+      var menos = $('[data-passo-acao="menos"]', g);
+      if (menos) menos.disabled = n <= 1;
+      var mais = $('[data-passo-acao="mais"]', g);
+      if (mais) mais.disabled = n >= 20;
     });
-    $$('[data-ver-pedido]').forEach(function (a) {
-      var id = a.getAttribute('data-ver-pedido');
-      a.hidden = !estado.linhas.some(function (l) { return l.id === id; });
-    });
+    $$('[data-ver-pedido]').forEach(function (a) { a.hidden = !linhaDe(a.getAttribute('data-ver-pedido')); });
   }
   document.addEventListener('click', function (e) {
-    var b = e.target.closest && e.target.closest('[data-juntar]');
-    if (!b) return;
-    var id = b.getAttribute('data-juntar');
-    var l = estado.linhas.find(function (x) { return x.id === id; });
-    if (l) l.qtd = Math.min(20, (l.qtd || 1) + 1);
-    else estado.linhas.push({ id: id, qtd: 1, nota: '' });
+    var b = e.target.closest && e.target.closest('[data-juntar], [data-passo-acao]');
+    if (!b || b.disabled) return;
+    var g = b.closest('[data-passo]');
+    var id = b.getAttribute('data-juntar') || (g && g.getAttribute('data-passo'));
+    if (!id) return;
+    var menos = b.getAttribute('data-passo-acao') === 'menos';
+    var l = linhaDe(id);
+    if (l) l.qtd = menos ? Math.max(1, (l.qtd || 1) - 1) : Math.min(20, (l.qtd || 1) + 1);
+    else if (menos) return;
+    else { l = { id: id, qtd: 1, nota: '' }; estado.linhas.push(l); }
+    var tinhaFoco = document.activeElement === b;
     guardar();
     marcarBotoes();
+    // o botão que se escondeu (o «Juntar») ou se desligou (no 1 ou no 20) perde o foco: passa para o outro
+    if (tinhaFoco && (b.hidden || b.disabled)) {
+      var grupo = g || $$('[data-passo]').filter(function (x) { return x.getAttribute('data-passo') === id; })[0];
+      var alvo = grupo && ($('[data-passo-acao="mais"]:not(:disabled)', grupo) || $('[data-passo-acao="menos"]:not(:disabled)', grupo));
+      if (alvo) alvo.focus();
+    }
     if (aviso) {
-      var nome = b.getAttribute('data-nome') || 'A peça';
+      var nome = b.getAttribute('data-nome') || (g && g.getAttribute('data-nome')) || 'A peça';
+      var n = l.qtd || 1;
       aviso.textContent = '';
-      setTimeout(function () { aviso.textContent = nome + (l ? ': mais uma no pedido.' : ' está no pedido.'); }, 30);
+      setTimeout(function () { aviso.textContent = nome + ': ' + n + ' no pedido.'; }, 30);
     }
   });
 

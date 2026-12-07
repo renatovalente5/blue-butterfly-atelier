@@ -1,7 +1,8 @@
 // Proposta B — «Bastidor». Capa com o vídeo da costura a ecrã inteiro e o texto ao centro, em baixo; cabeçalho com o
 // logótipo ao centro (menu à esquerda, pedido à direita; no computador «Peças · Sobre» à esquerda); categorias em
 // círculos com um pesponto cor-de-rosa à volta, como bastidores; peças em fotografias inteiras (4:5); loja com as
-// categorias numa coluna à esquerda; ficha com as miniaturas ao lado; rodapé azul-noite com o logótipo assinado
+// categorias numa coluna à esquerda; ficha com as miniaturas ao lado (com a peça no pedido, o botão de juntar dá
+// lugar a «− N no pedido +», o número no círculo rosa do cesto); rodapé azul-noite com o logótipo assinado
 // («by Carina Duarte») e a frase à esquerda e as colunas «Atelier» e «Contactos» ao lado.
 // Letras: Literata (títulos) e Cabin (texto).
 import {
@@ -24,7 +25,6 @@ const NAV = [
   { caminho: '/pecas/', nome: 'Peças' },
   { caminho: '/sobre/', nome: 'Sobre' },
 ];
-// o «menos» não está nos ícones comuns; o traço é o mesmo do «mais»
 
 function cabecalho(pagina) {
   const sobreCapa = Boolean(pagina.capa);
@@ -220,7 +220,12 @@ export function peca(p) {
       <p class="ficha__texto">${esc(p.texto)}</p>
       ${p.personalizar?.length ? `<div class="ficha__pers"><h2>Pode escolher</h2><ul>${p.personalizar.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
       <div class="ficha__acoes">
-        <button class="botao botao--escuro botao--largo" type="button" data-juntar="${esc(p.id)}" data-nome="${esc(p.nome)}" data-texto="Juntar ao pedido" data-texto-tem="Juntar mais uma">${icone('mais')}<span data-juntar-texto>Juntar ao pedido</span></button>
+        <button class="botao botao--escuro botao--largo" type="button" data-juntar="${esc(p.id)}" data-nome="${esc(p.nome)}">${icone('mais')}Juntar ao pedido</button>
+        <div class="passo" data-passo="${esc(p.id)}" data-nome="${esc(p.nome)}" role="group" aria-label="${esc(p.nome)} no pedido" hidden>
+          <button type="button" data-passo-acao="menos" aria-label="Menos uma">${icone('menos')}</button>
+          <span class="passo__conta"><span class="passo__n" data-passo-n></span> no pedido</span>
+          <button type="button" data-passo-acao="mais" aria-label="Mais uma">${icone('mais')}</button>
+        </div>
         <a class="botao botao--contorno botao--largo" href="${url('/pedido/')}" data-ver-pedido="${esc(p.id)}" hidden>${icone('certo')}Ver o pedido</a>
         <a class="ligacao" href="${pergunta}" ${FORA}>${icone('whatsapp')}Perguntar pelo WhatsApp</a>
       </div>

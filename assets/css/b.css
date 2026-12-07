@@ -72,7 +72,6 @@ input, textarea, select { font: inherit; font-size: 16px !important; }
 .botao--claro:hover { background: #F1EBE1; }
 .botao--escuro { background: var(--azul); color: #fff; }
 .botao--escuro:hover { background: var(--azul-forte); }
-.botao--escuro.no-pedido { background: var(--tinta); }
 .botao--contorno { border-color: var(--tinta); color: var(--tinta); background: transparent; }
 .botao--contorno:hover { background: rgba(36, 48, 74, .06); }
 .botao--largo { width: 100%; }
@@ -315,6 +314,20 @@ html.menu-aberto { overflow: hidden; }
 .ficha__pers li::before { content: ''; flex: none; width: 16px; height: 2px; background: repeating-linear-gradient(90deg, var(--rosa) 0 5px, transparent 5px 9px); }
 .ficha__acoes { display: grid; gap: 12px; margin-top: 28px; max-width: 420px; }
 .ficha__acoes .ligacao { justify-self: start; min-height: 44px; }
+/* com a peça no pedido, o botão de juntar dá lugar a «− N no pedido +» (o número no círculo rosa, como no cesto) */
+.passo {
+  display: grid; grid-template-columns: 56px minmax(0, 1fr) 56px; align-items: center; min-height: 52px;
+  border-radius: var(--raio); background: var(--tinta); color: #fff; font-weight: 700; font-size: 1rem; letter-spacing: .02em; line-height: 1.2;
+}
+.passo button { display: grid; place-items: center; height: 52px; border-radius: var(--raio); transition: background-color .2s; }
+.passo button:not(:disabled):hover { background: rgba(255, 255, 255, .1); }
+.passo button:disabled { opacity: .35; cursor: default; }
+.passo :focus-visible { outline-color: #fff; outline-offset: -6px; border-radius: 8px; }
+.passo__conta { display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+.passo__n {
+  display: inline-grid; place-items: center; min-width: 24px; height: 24px; padding: 0 7px; border-radius: 12px;
+  background: var(--rosa); color: var(--tinta); font-size: .8125rem; line-height: 1; letter-spacing: 0;
+}
 .ficha__nota { margin-top: 16px; max-width: 46ch; font-size: .9375rem; color: var(--tinta-2); }
 .seccao--outras { padding-top: var(--seccao); padding-bottom: 0; }
 .outras__topo { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin-bottom: clamp(20px, 3vw, 32px); }
