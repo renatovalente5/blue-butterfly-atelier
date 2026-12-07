@@ -93,8 +93,12 @@ for (const f of html(saida)) {
     }
   }
 }
+// Estes já não são do conteúdo (uma ligação partida, uma frase que a lei não deixa): o painel mostra-os com a frase
+// «(Só o Renato pode corrigir.)», que é o que ele procura para não mandar a Carina corrigir o que não é dela.
 if (problemas.length) {
-  console.error([...new Set(problemas)].slice(0, 40).join('\n'));
+  const unicos = [...new Set(problemas)];
+  console.error(unicos.slice(0, 40).join('\n'));
+  for (const p of unicos.slice(0, 10)) anotar('error', { mensagem: `${p} (Só o Renato pode corrigir.)` });
   process.exit(1);
 }
 console.log(`${paginas} páginas em ${saida.slice(RAIZ_PROJETO.length + 1)}/ (raiz «${raiz}», ${site})`);
