@@ -6,8 +6,8 @@
 // («by Carina Duarte») e a frase à esquerda e as colunas «Atelier» e «Contactos» ao lado.
 // Letras: Literata (títulos) e Cabin (texto).
 import {
-  LOJA, CATEGORIAS, PECAS, esc, url, img, video, icone, logo, FORA, whatsappUrl, instagramUrl,
-  urlPeca, urlCategoria, categoria, pecasDe, altDe, enquadramento,
+  LOJA, CATEGORIAS, PECAS, INICIO, SOBRE, COMO, existeFoto, esc, url, img, video, icone, logo, FORA, whatsappUrl, instagramUrl,
+  urlPeca, urlCategoria, categoria, pecasDe, altDe, altFoto, enquadramento,
 } from '../util.mjs';
 import { cabeca, atributosHtml, catalogoJson } from '../comum.mjs';
 import { contactos } from '../textos.mjs';
@@ -102,9 +102,9 @@ ${rodape()}
 </html>`;
 }
 
-// ——— categorias: o aro (fotografia redonda) com o enquadramento de content/categorias.json ———
+// ——— categorias: o aro (fotografia redonda) com o enquadramento de content/catalogo.json ———
 function aro(c) {
-  const { zoom, estilo } = enquadramento(c);
+  const { zoom, estilo } = enquadramento(c, `Categoria ${c.id}`);
   // com zoom, a fotografia mostra-se maior: pede-se a versão à medida para não ficar desfocada
   const sizes = `(min-width: 700px) ${Math.round(160 * zoom)}px, ${Math.round(28 * zoom)}vw`;
   return `<li><a class="aro" href="${urlCategoria(c)}"><span class="aro__foto">${img(c.foto, { alt: '', sizes, atributos: estilo })}</span><span class="aro__nome">${esc(c.nome)}</span></a></li>`;
@@ -122,17 +122,18 @@ function cartao(p, { sizes = '(min-width: 1100px) 280px, (min-width: 700px) 30vw
 }
 
 export function inicio() {
-  const destaques = PECAS.filter((p) => p.destaque);
-  const t = LOJA.inicio;
+  const t = INICIO;
+  const destaques = t.destaques.pecas.map((id) => PECAS.find((p) => p.id === id)).filter(Boolean);
+  const atelier = enquadramento(t.atelier, 'Página inicial, «O atelier»');
   return {
     caminho: '/', titulo: LOJA.nome, descricao: LOJA.descricao, capa: 'capa-costura', classe: 'pg-inicio',
     corpo: `<section class="capa" aria-labelledby="capa-titulo">
   <div class="capa__media">${video('capa-costura', { classe: 'capa__video' })}</div>
   <div class="capa__veu" aria-hidden="true"></div>
   <div class="capa__texto">
-    <p class="capa__sobre">Costura criativa &amp; bordados</p>
-    <h1 id="capa-titulo">${esc(t.titulo)}</h1>
-    <p class="capa__frase">${esc(t.frase)}</p>
+    <p class="capa__sobre">${esc(t.capa.sobretitulo)}</p>
+    <h1 id="capa-titulo">${esc(t.capa.titulo)}</h1>
+    <p class="capa__frase">${esc(t.capa.frase)}</p>
     <div class="capa__acoes">
       <a class="botao botao--claro" href="${url('/pecas/')}">Ver as peças</a>
       <a class="capa__wa" href="${whatsappUrl('Olá Carina! Gostava de encomendar uma peça.')}" ${FORA}>Falar no WhatsApp${icone('seta')}</a>
@@ -142,7 +143,7 @@ export function inicio() {
 
 <section class="seccao seccao--cats" aria-labelledby="cats-titulo">
   <div class="contentor">
-    <h2 class="seccao__titulo" id="cats-titulo">${esc(t.categorias)}</h2>
+    <h2 class="seccao__titulo" id="cats-titulo">${esc(t.categorias.titulo)}</h2>
     <ul class="aros">${CATEGORIAS.map((c) => aro(c)).join('')}</ul>
   </div>
 </section>
@@ -150,23 +151,23 @@ export function inicio() {
 <section class="seccao seccao--destaques" aria-labelledby="dest-titulo">
   <div class="contentor fila" data-fila>
     <div class="fila__topo">
-      <h2 class="seccao__titulo" id="dest-titulo">${esc(t.destaques)}</h2>
+      <h2 class="seccao__titulo" id="dest-titulo">${esc(t.destaques.titulo)}</h2>
       <div class="fila__controlos">
         <a class="ligacao" href="${url('/pecas/')}">Ver todas</a>
         <button class="fila__seta" type="button" data-fila-seta="esq" aria-label="Anteriores">${icone('voltar')}</button>
         <button class="fila__seta" type="button" data-fila-seta="dir" aria-label="Seguintes">${icone('seta')}</button>
       </div>
     </div>
-    <div class="fila__faixa" data-fila-faixa role="list" aria-label="${esc(t.destaques)}">${destaques.map((p) => `<div role="listitem">${cartao(p, { sizes: '(min-width: 1100px) 270px, (min-width: 700px) 30vw, 64vw' })}</div>`).join('')}</div>
+    <div class="fila__faixa" data-fila-faixa role="list" aria-label="${esc(t.destaques.titulo)}">${destaques.map((p) => `<div role="listitem">${cartao(p, { sizes: '(min-width: 1100px) 270px, (min-width: 700px) 30vw, 64vw' })}</div>`).join('')}</div>
   </div>
 </section>
 
 <section class="seccao seccao--atelier" aria-labelledby="atelier-titulo">
   <div class="contentor atelier-curto">
-    <div class="atelier-curto__foto">${img('carina-trabalho', { alt: 'A Carina no atelier, a preparar um bordado', sizes: '(min-width: 800px) 360px, 72vw' })}</div>
+    <div class="atelier-curto__foto">${img(t.atelier.foto, { alt: altFoto(t.atelier.foto), sizes: `(min-width: 800px) ${Math.round(360 * atelier.zoom)}px, ${Math.round(72 * atelier.zoom)}vw`, atributos: atelier.estilo })}</div>
     <div class="atelier-curto__texto">
       <h2 class="sr" id="atelier-titulo">O atelier</h2>
-      <blockquote><p>${esc(t.sobre)}</p></blockquote>
+      <blockquote><p>${esc(t.atelier.frase)}</p></blockquote>
       <p class="atelier-curto__quem">${esc(LOJA.dona)}</p>
       <a class="ligacao" href="${url('/sobre/')}">Conhecer o atelier${icone('seta')}</a>
     </div>
@@ -206,7 +207,7 @@ export function peca(p) {
   const pergunta = whatsappUrl(`Olá Carina! Tenho uma pergunta sobre a peça «${p.nome}».`);
   const varias = p.fotos.length > 1;
   return {
-    caminho: `/peca/${p.id}/`, titulo: p.nome, descricao: `${p.nome}. ${p.texto}`, imagem: p.fotos[0], classe: 'pg-peca',
+    caminho: `/peca/${p.id}/`, titulo: p.nome, descricao: `${p.nome}. ${p.frase}`, imagem: p.fotos[0], classe: 'pg-peca',
     corpo: `<div class="contentor">
   <nav class="migalhas" aria-label="Estou em"><a href="${url('/pecas/')}">Peças</a><span aria-hidden="true">·</span><a href="${urlCategoria(c)}">${esc(c.nome)}</a></nav>
   <article class="ficha">
@@ -219,7 +220,7 @@ export function peca(p) {
     <div class="ficha__info">
       <p class="ficha__cat"><a href="${urlCategoria(c)}">${esc(c.nome)}</a></p>
       <h1>${esc(p.nome)}</h1>
-      <p class="ficha__texto">${esc(p.texto)}</p>
+      <p class="ficha__texto">${esc(p.frase)}</p>
       ${p.personalizar?.length ? `<div class="ficha__pers"><h2>Pode escolher</h2><ul>${p.personalizar.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>` : ''}
       <div class="ficha__acoes">
         <button class="botao botao--escuro botao--largo" type="button" data-juntar="${esc(p.id)}" data-nome="${esc(p.nome)}">${icone('mais')}Juntar ao pedido</button>
@@ -241,7 +242,7 @@ export function peca(p) {
 }
 
 export function pedido() {
-  const e = LOJA.encomendar;
+  const e = COMO;
   return {
     caminho: '/pedido/', titulo: 'Pedido', descricao: 'O seu pedido: as peças que escolheu, para enviar pelo WhatsApp.', classe: 'pg-pedido',
     corpo: `<section class="topo-pagina"><div class="contentor contentor--estreito">
@@ -275,7 +276,7 @@ export function pedido() {
       <button type="button" class="botao botao--contorno botao--largo" data-pedido-instagram>${icone('instagram')}Enviar pelo Instagram</button>
       <a class="ligacao" data-pedido-ig-abrir hidden ${FORA}>Abrir a conversa no Instagram${icone('seta')}</a>
     </div>
-    <p class="pedido-nota">${esc(e.passos[2])}</p>
+    <p class="pedido-nota">${esc(e.nota)}</p>
     <p class="pedido-estado" data-pedido-estado role="status"></p>
   </div>
 </div></section>
@@ -284,11 +285,12 @@ ${catalogoJson()}`,
 }
 
 export function sobre() {
-  const s = LOJA.sobre;
+  const s = SOBRE;
+  const foto = enquadramento(s, '«Sobre mim»');
   return {
     caminho: '/sobre/', titulo: 'Sobre mim', descricao: `${LOJA.dona}: ${s.paragrafos[0]}`, classe: 'pg-sobre',
     corpo: `<section class="seccao seccao--primeira"><div class="contentor sobre">
-  <div class="sobre__foto">${img('carina-sorriso', { alt: 'A Carina Duarte, sentada numa manta ao ar livre, a sorrir', sizes: '(min-width: 900px) 380px, 76vw', prioridade: true })}</div>
+  <div class="sobre__foto">${img(s.foto, { alt: altFoto(s.foto), sizes: `(min-width: 900px) ${Math.round(380 * foto.zoom)}px, ${Math.round(76 * foto.zoom)}vw`, prioridade: true, atributos: foto.estilo })}</div>
   <div class="sobre__texto">
     <h1>${esc(s.titulo)}</h1>
     ${s.paragrafos.map((p) => `<p>${esc(p)}</p>`).join('')}
@@ -299,9 +301,7 @@ export function sobre() {
 </div></section>
 <section class="seccao"><div class="contentor">
   <ul class="atelier">
-    <li>${img('carina-maquina', { alt: 'A Carina na máquina de bordar', sizes: '(min-width: 900px) 360px, 64vw' })}</li>
-    <li>${img('bordado-coelho', { alt: 'Um coelho acabado de bordar, ainda no bastidor', sizes: '(min-width: 900px) 360px, 64vw' })}</li>
-    <li>${img('feira', { alt: 'A banca da Blue Butterfly numa feira', sizes: '(min-width: 900px) 360px, 64vw' })}</li>
+    ${(s.fotos || []).filter(existeFoto).map((f) => `<li>${img(f, { alt: altFoto(f), sizes: '(min-width: 900px) 360px, 64vw' })}</li>`).join('\n    ')}
   </ul>
 </div></section>`,
   };

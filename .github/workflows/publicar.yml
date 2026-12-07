@@ -2,6 +2,10 @@
 # Desenho «Bastidor» (a proposta B, escolhida a 7 dez 2026). Pré-visualização: noindex e robots.txt fechado.
 # Sem preços nem pagamentos (as encomendas seguem pelo WhatsApp).
 #
+# O PAINEL (backoffice.bluebutterflyatelier.pt) grava o conteúdo com um commit e segue esta corrida: os nomes dos passos
+# que leem o conteúdo («Preparar as imagens», «Testar», «Construir o site», «Conferir o que sai») e as anotações
+# (::error title=<ecrã>::…) são o que ele mostra quando a publicação pára. Mudar um nome é mudá-lo também no painel.
+#
 # O ENDEREÇO: o domínio da loja (https://bluebutterflyatelier.pt, com o DNS na Cloudflare e os registos do GitHub
 # Pages em «DNS only»), escolhido na variável do repositório SITE_URL (Settings → Secrets and variables → Actions →
 # Variables). Sem ela, o que o GitHub Pages dá ao repositório (https://renatovalente5.github.io/blue-butterfly-atelier/).
@@ -44,6 +48,8 @@ jobs:
           restore-keys: imagens-
       - name: Preparar as imagens
         run: python scripts/imagens.py
+      - name: Testar
+        run: node scripts/testar.mjs
       - name: Construir o site
         env:
           SITE_URL: ${{ vars.SITE_URL }}

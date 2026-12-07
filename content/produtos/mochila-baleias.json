@@ -1,0 +1,15 @@
+{
+  "nome": "Mochila «Baleias»",
+  "categoria": "criancas",
+  "ordem": 10,
+  "frase": "Para a creche ou para a escola, com bolso à frente e forro a condizer.",
+  "personalizar": [
+    "Nome",
+    "Tecido"
+  ],
+  "fotos": [
+    "mochila-baleias-1",
+    "mochila-baleias-2",
+    "mochila-baleias-3"
+  ]
+}

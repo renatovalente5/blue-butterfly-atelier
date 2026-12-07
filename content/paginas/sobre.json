@@ -1,0 +1,16 @@
+{
+  "titulo": "Sobre mim",
+  "paragrafos": [
+    "Sou a Carina: mulher, mãe e empreendedora. Acredito que nunca é tarde para seguirmos aquilo que nos faz feliz.",
+    "A costura entrou na minha vida como uma paixão e tornou-se uma forma de transformar tecidos em memórias, ideias em peças únicas e pequenos detalhes em grandes emoções.",
+    "Cada peça é feita no meu atelier, por encomenda, com o nome, a frase ou o desenho que me pedir."
+  ],
+  "foto": "carina-sorriso",
+  "foco": "50% 30%",
+  "zoom": 1,
+  "fotos": [
+    "carina-maquina",
+    "bordado-coelho",
+    "feira"
+  ]
+}

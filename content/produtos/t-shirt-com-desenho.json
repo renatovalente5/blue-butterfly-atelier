@@ -1,0 +1,13 @@
+{
+  "nome": "T-shirt com desenho bordado",
+  "categoria": "presentes",
+  "ordem": 29,
+  "frase": "Uma fotografia passada a bordado, com um nome ou uma palavra.",
+  "personalizar": [
+    "Desenho",
+    "Nome"
+  ],
+  "fotos": [
+    "tshirt-desenho-1"
+  ]
+}

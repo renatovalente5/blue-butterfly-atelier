@@ -9,32 +9,12 @@
   "instagram": "bluebutterflyatelier",
   "email": "bluebutterflyatelier@gmail.com",
   "emailPorConfirmar": true,
-  "empresa": { "nome": "", "nif": "", "morada": "", "email": "bluebutterflyatelier@gmail.com" },
+  "empresa": {
+    "nome": "",
+    "nif": "",
+    "morada": "",
+    "email": "bluebutterflyatelier@gmail.com"
+  },
   "prazo": "",
-  "entrega": "",
-  "inicio": {
-    "titulo": "Feito à mão, ponto por ponto.",
-    "frase": "Peças costuradas e bordadas por encomenda, com o nome, a frase ou o desenho que escolher.",
-    "categorias": "O que faço",
-    "destaques": "Peças feitas no atelier",
-    "sobre": "Por trás de cada peça há uma história, um sonho e muito amor."
-  },
-  "sobre": {
-    "titulo": "Sobre mim",
-    "paragrafos": [
-      "Sou a Carina: mulher, mãe e empreendedora. Acredito que nunca é tarde para seguirmos aquilo que nos faz feliz.",
-      "A costura entrou na minha vida como uma paixão e tornou-se uma forma de transformar tecidos em memórias, ideias em peças únicas e pequenos detalhes em grandes emoções.",
-      "Cada peça é feita no meu atelier, por encomenda, com o nome, a frase ou o desenho que me pedir."
-    ],
-    "assinatura": "Costuras feitas com amor e histórias em cada ponto."
-  },
-  "encomendar": {
-    "titulo": "Como encomendar",
-    "frase": "Diga-me como quer cada peça e envie-me o pedido.",
-    "passos": [
-      "Junte ao pedido as peças de que gosta.",
-      "Escreva em cada uma o nome, a frase ou as cores que quer.",
-      "Respondo com o preço, o prazo e a forma de entrega. A encomenda só avança com a sua confirmação."
-    ]
-  }
+  "entrega": ""
 }

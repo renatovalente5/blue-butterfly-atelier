@@ -1,0 +1,15 @@
+{
+  "nome": "Naninha personalizada",
+  "categoria": "bebe",
+  "ordem": 1,
+  "frase": "Uma naninha macia para o bebé levar para todo o lado, com o nome bordado na mantinha.",
+  "personalizar": [
+    "Nome",
+    "Cores"
+  ],
+  "fotos": [
+    "naninha-1",
+    "naninha-2",
+    "naninha-3"
+  ]
+}

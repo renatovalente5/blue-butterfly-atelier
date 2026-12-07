@@ -1,0 +1,13 @@
+{
+  "nome": "Estojo de lápis «Raposa»",
+  "categoria": "criancas",
+  "ordem": 12,
+  "frase": "Enrola-se e guarda os lápis de cor um a um, para nenhum se perder.",
+  "personalizar": [
+    "Nome"
+  ],
+  "fotos": [
+    "estojo-raposa-1",
+    "estojo-raposa-2"
+  ]
+}

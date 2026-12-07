@@ -1,0 +1,14 @@
+{
+  "nome": "Necessaire com inicial",
+  "categoria": "acessorios",
+  "ordem": 26,
+  "frase": "A inicial em tecido aplicado, com o nome bordado por cima.",
+  "personalizar": [
+    "Inicial",
+    "Nome"
+  ],
+  "fotos": [
+    "necessaire-inicial-1",
+    "necessaire-inicial-2"
+  ]
+}

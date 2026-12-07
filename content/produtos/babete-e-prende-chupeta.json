@@ -1,0 +1,13 @@
+{
+  "nome": "Babete e prende-chupeta",
+  "categoria": "bebe",
+  "ordem": 5,
+  "frase": "Um conjunto a condizer, com o nome bordado no prende-chupeta.",
+  "personalizar": [
+    "Nome",
+    "Tecido"
+  ],
+  "fotos": [
+    "babete-chupeta-1"
+  ]
+}

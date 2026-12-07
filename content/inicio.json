@@ -1,0 +1,29 @@
+{
+  "capa": {
+    "sobretitulo": "Costura criativa & bordados",
+    "titulo": "Feito à mão, ponto por ponto.",
+    "frase": "Peças costuradas e bordadas por encomenda, com o nome, a frase ou o desenho que escolher."
+  },
+  "categorias": {
+    "titulo": "O que faço"
+  },
+  "destaques": {
+    "titulo": "Peças feitas no atelier",
+    "pecas": [
+      "naninha",
+      "mantinha-super-madrinha",
+      "mala-de-maternidade",
+      "mochila-acolchoada",
+      "estojo-raposa",
+      "porta-moedas",
+      "lancheira-borboleta",
+      "bastidor-mesmo-longe"
+    ]
+  },
+  "atelier": {
+    "frase": "Por trás de cada peça há uma história, um sonho e muito amor.",
+    "foto": "carina-trabalho",
+    "foco": "50% 0%",
+    "zoom": 1
+  }
+}

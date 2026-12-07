@@ -1,0 +1,13 @@
+{
+  "nome": "Toalhas com logótipo",
+  "categoria": "empresas",
+  "ordem": 35,
+  "frase": "Para salões, spas, ginásios e alojamentos: toalhas bordadas com o seu logótipo.",
+  "personalizar": [
+    "Logótipo",
+    "Cor da linha"
+  ],
+  "fotos": [
+    "toalhas-logotipo-1"
+  ]
+}

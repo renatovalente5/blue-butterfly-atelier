@@ -1,0 +1,15 @@
+{
+  "nome": "T-shirt «Borboletas»",
+  "categoria": "criancas",
+  "ordem": 19,
+  "frase": "Borboletas e corações aplicados e bordados numa t-shirt branca.",
+  "personalizar": [
+    "Nome",
+    "Tamanho"
+  ],
+  "fotos": [
+    "tshirt-borboletas-1",
+    "tshirt-borboletas-2",
+    "tshirt-borboletas-3"
+  ]
+}

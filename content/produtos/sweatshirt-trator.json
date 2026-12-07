@@ -1,0 +1,15 @@
+{
+  "nome": "Sweatshirt «Trator»",
+  "categoria": "criancas",
+  "ordem": 17,
+  "frase": "Para criança, com um trator e uma ovelha aplicados e bordados.",
+  "personalizar": [
+    "Nome",
+    "Cor"
+  ],
+  "fotos": [
+    "sweat-trator-1",
+    "sweat-trator-2",
+    "sweat-trator-3"
+  ]
+}

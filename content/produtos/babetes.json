@@ -1,0 +1,16 @@
+{
+  "nome": "Babetes forrados",
+  "categoria": "bebe",
+  "ordem": 4,
+  "frase": "Em tecido de algodão, forrados para a humidade não passar para a roupa do bebé.",
+  "personalizar": [
+    "Nome",
+    "Tecido"
+  ],
+  "fotos": [
+    "babetes-1",
+    "babetes-2",
+    "babetes-3",
+    "babetes-4"
+  ]
+}

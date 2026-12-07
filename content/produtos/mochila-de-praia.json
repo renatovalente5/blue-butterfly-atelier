@@ -1,0 +1,15 @@
+{
+  "nome": "Mochila de praia",
+  "categoria": "criancas",
+  "ordem": 14,
+  "frase": "Com o fundo em rede, para a areia ficar na praia e não vir para casa.",
+  "personalizar": [
+    "Nome",
+    "Tecido"
+  ],
+  "fotos": [
+    "mochila-praia-1",
+    "mochila-praia-2",
+    "mochila-praia-3"
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "nome": "Mantinha com nome",
+  "categoria": "bebe",
+  "ordem": 2,
+  "frase": "Mantinha quentinha com um desenho bordado e o nome do bebé por baixo.",
+  "personalizar": [
+    "Nome",
+    "Desenho"
+  ],
+  "fotos": [
+    "mantinha-nome-1",
+    "mantinha-nome-2"
+  ]
+}

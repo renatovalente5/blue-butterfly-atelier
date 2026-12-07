@@ -1,0 +1,15 @@
+{
+  "nome": "Mochila acolchoada",
+  "categoria": "criancas",
+  "ordem": 11,
+  "frase": "Com um bolso estampado à frente e forro a condizer.",
+  "personalizar": [
+    "Nome",
+    "Tecidos"
+  ],
+  "fotos": [
+    "mochila-viagem-1",
+    "mochila-viagem-2",
+    "mochila-viagem-3"
+  ]
+}

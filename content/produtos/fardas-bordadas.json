@@ -1,0 +1,15 @@
+{
+  "nome": "Fardas bordadas",
+  "categoria": "empresas",
+  "ordem": 34,
+  "frase": "O nome ou o logótipo da sua marca bordado nas fardas da equipa.",
+  "personalizar": [
+    "Logótipo",
+    "Cor da linha"
+  ],
+  "fotos": [
+    "fardas-1",
+    "fardas-2",
+    "fardas-3"
+  ]
+}

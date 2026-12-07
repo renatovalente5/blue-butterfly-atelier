@@ -1,0 +1,18 @@
+{
+  "nome": "Porta-moedas «fecho da avó»",
+  "categoria": "acessorios",
+  "ordem": 20,
+  "frase": "Com o fecho de estalo de antigamente, bordado com uma frase ou em tecidos estampados.",
+  "personalizar": [
+    "Frase",
+    "Tecido"
+  ],
+  "fotos": [
+    "porta-moedas-1",
+    "porta-moedas-2",
+    "porta-moedas-3",
+    "porta-moedas-4",
+    "porta-moedas-5",
+    "porta-moedas-6"
+  ]
+}

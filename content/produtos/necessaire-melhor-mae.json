@@ -1,0 +1,14 @@
+{
+  "nome": "Necessaire «Melhor Mãe»",
+  "categoria": "acessorios",
+  "ordem": 25,
+  "frase": "Bordada a cores sobre tecido preto.",
+  "personalizar": [
+    "Frase",
+    "Cores"
+  ],
+  "fotos": [
+    "necessaire-mae-1",
+    "necessaire-mae-2"
+  ]
+}

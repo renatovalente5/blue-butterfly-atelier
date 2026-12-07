@@ -1,0 +1,13 @@
+{
+  "nome": "Tenda para brincar",
+  "categoria": "criancas",
+  "ordem": 15,
+  "frase": "Um cantinho só deles, com o chão almofadado.",
+  "personalizar": [
+    "Tecidos"
+  ],
+  "fotos": [
+    "tenda-1",
+    "tenda-2"
+  ]
+}

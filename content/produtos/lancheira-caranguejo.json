@@ -1,0 +1,14 @@
+{
+  "nome": "Lancheira «Caranguejo»",
+  "categoria": "criancas",
+  "ordem": 9,
+  "frase": "Prática e divertida, para a escola, os passeios e os dias de praia.",
+  "personalizar": [
+    "Nome"
+  ],
+  "fotos": [
+    "lancheira-1",
+    "lancheira-3",
+    "lancheira-2"
+  ]
+}

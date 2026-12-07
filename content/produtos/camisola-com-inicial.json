@@ -1,0 +1,15 @@
+{
+  "nome": "Camisola de lã com inicial",
+  "categoria": "criancas",
+  "ordem": 18,
+  "frase": "A inicial aplicada em tecido, com um coração.",
+  "personalizar": [
+    "Inicial",
+    "Cores"
+  ],
+  "fotos": [
+    "camisola-inicial-1",
+    "camisola-inicial-2",
+    "camisola-inicial-3"
+  ]
+}

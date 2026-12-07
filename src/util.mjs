@@ -1,21 +1,40 @@
 // Ajudas do gerador: endereços, imagens, vídeos, ícones e contactos.
 // O build.mjs chama configurar() antes de gerar: `raiz` é onde estão os assets e `base` é onde ficam as páginas
 // (as duas iguais: a raiz do site no domínio da loja, ou /blue-butterfly-atelier no GitHub Pages sem domínio).
-import { readFileSync, existsSync } from 'node:fs';
+import { readFileSync, readdirSync, existsSync } from 'node:fs';
 import { createHash } from 'node:crypto';
 import { join, dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import * as R from './lib/regras.mjs';
 
 export const RAIZ_PROJETO = join(dirname(fileURLToPath(import.meta.url)), '..');
 const ler = (f) => JSON.parse(readFileSync(join(RAIZ_PROJETO, f), 'utf8'));
 
-export const LOJA = ler('content/loja.json');
-export const CATEGORIAS = ler('content/categorias.json');
-export const PECAS = ler('content/pecas.json');
+// O conteúdo (o painel edita-o; os nomes dos ficheiros e as regras estão em src/lib/regras.mjs).
+export const LOJA = ler(R.FICHEIROS.loja);
+export const CATALOGO = ler(R.FICHEIROS.catalogo);
+export const CATEGORIAS = Array.isArray(CATALOGO.categorias) ? CATALOGO.categorias : [];
+export const INICIO = ler(R.FICHEIROS.inicio);
+export const SOBRE = ler(R.FICHEIROS.sobre);
+export const COMO = ler(R.FICHEIROS.como);
+export const FOTOS = ler(R.FICHEIROS.fotos);
 export const VIDEOS = ler('content/videos.json');
+/** Todas as peças (content/produtos/<id>.json; o id é o nome do ficheiro), também as que estão fora do site. */
+export const PRODUTOS = Object.fromEntries(readdirSync(join(RAIZ_PROJETO, R.PASTAS.produtos)).filter((f) => f.endsWith('.json')).sort()
+  .map((f) => [f.slice(0, -5), ler(`${R.PASTAS.produtos}/${f}`)]));
+// As peças no site: juntas por categoria (pela ordem das categorias) e, dentro de cada uma, pela «ordem».
+const ORDEM_CAT = new Map(CATEGORIAS.map((c, i) => [c.id, i]));
+export const PECAS = Object.entries(PRODUTOS).filter(([, p]) => R.noSite(p)).map(([id, p]) => ({ ...p, id }))
+  .sort((a, b) => (ORDEM_CAT.get(a.categoria) ?? 1e3) - (ORDEM_CAT.get(b.categoria) ?? 1e3) || a.ordem - b.ordem || a.id.localeCompare(b.id));
+/** Tira do site as peças que as regras neutralizam (sem fotografias, sem nome…): o build.mjs chama-a antes de gerar. */
+export function esconderPecas(ids) {
+  for (let i = PECAS.length - 1; i >= 0; i--) if (ids.has(PECAS[i].id)) PECAS.splice(i, 1);
+}
 const MANIFESTO = join(RAIZ_PROJETO, '.cache/imagens/manifesto.json');
 if (!existsSync(MANIFESTO)) throw new Error('Falta .cache/imagens/manifesto.json: corre primeiro python3 scripts/imagens.py');
 export const IMAGENS = JSON.parse(readFileSync(MANIFESTO, 'utf8'));
+/** Se há a fotografia em media/fotos/ (as do fim do «Sobre mim» que faltem não aparecem; as regras avisam). */
+export const existeFoto = (nome) => Object.hasOwn(IMAGENS, nome);
 
 export const CFG = { raiz: '', base: '', site: '', variante: 'a', versoes: {} };
 export function configurar(c) { Object.assign(CFG, c); }
@@ -38,21 +57,25 @@ export const pecasDe = (id) => PECAS.filter((p) => p.categoria === id);
 export const urlPeca = (p) => url(`/peca/${p.id}/`);
 export const urlCategoria = (c) => url(c ? `/pecas/${c.id || c}/` : '/pecas/');
 /**
- * O enquadramento da fotografia de uma categoria no aro (o círculo): «foco» é o ponto da fotografia que fica à vista
- * ("X% Y%", como o object-position) e «zoom» aproxima à volta desse ponto (de 1 a 3). São os dois campos de
- * content/categorias.json que o backoffice há de mexer; um valor estragado pára o build em vez de sair torto.
+ * O enquadramento de uma fotografia num círculo (as categorias, «O atelier» da página inicial e «Sobre mim»): «foco» é
+ * o ponto da fotografia que fica à vista ("X% Y%", como o object-position) e «zoom» aproxima à volta desse ponto (de 1
+ * a 3). Estão ao lado da fotografia, onde ela é usada (o painel mexe-lhes); um valor estragado pára o build.
+ * @param {{ foco?: string, zoom?: number }} o
+ * @param {string} onde quem usa a fotografia (para a mensagem de erro)
  */
-export function enquadramento(c) {
-  const foco = c.foco ?? '50% 50%';
+export function enquadramento(o, onde = o.id) {
+  const foco = o.foco ?? '50% 50%';
   const m = /^(\d{1,3})% (\d{1,3})%$/.exec(foco);
-  if (!m || Number(m[1]) > 100 || Number(m[2]) > 100) throw new Error(`Categoria ${c.id}: o «foco» tem de ser «X% Y%», de 0 a 100`);
-  const zoom = c.zoom ?? 1;
-  if (typeof zoom !== 'number' || !(zoom >= 1 && zoom <= 3)) throw new Error(`Categoria ${c.id}: o «zoom» tem de ser um número de 1 a 3`);
+  if (!m || Number(m[1]) > 100 || Number(m[2]) > 100) throw new Error(`${onde}: o «foco» tem de ser «X% Y%», de 0 a 100`);
+  const zoom = o.zoom ?? 1;
+  if (typeof zoom !== 'number' || !(zoom >= 1 && zoom <= 3)) throw new Error(`${onde}: o «zoom» tem de ser um número de 1 a 3`);
   return { zoom, estilo: `style="object-position: ${foco}${zoom > 1 ? `; transform: scale(${zoom}); transform-origin: ${foco}` : ''}"` };
 }
-/** O texto alternativo de uma fotografia: o nome da peça (e o número, quando há várias). */
+/** A descrição de uma fotografia (content/fotos.json), ou vazio. */
+export const altFoto = (nome) => FOTOS[nome]?.alt || '';
+/** O texto alternativo de uma fotografia de uma peça: a descrição dela ou o nome da peça (e o número, quando há várias). */
 export function altDe(p, i = 0) {
-  return p.fotos.length > 1 && i > 0 ? `${p.nome}, fotografia ${i + 1}` : p.nome;
+  return altFoto(p.fotos[i]) || (p.fotos.length > 1 && i > 0 ? `${p.nome}, fotografia ${i + 1}` : p.nome);
 }
 
 // ——— imagens (feitas pelo scripts/imagens.py) ———
