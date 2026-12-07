@@ -40,7 +40,7 @@ function cabecalho(pagina) {
       ${logo('horizontal', { classe: 'cab__logo cab__logo--cor', prioridade: !sobreCapa })}
     </a>
     <div class="cab__dir">
-      <a class="cab__pedido" href="${url('/pedido/')}" data-pedido-rotulo aria-label="Pedido"${atual('/pedido/')}>${icone('saco')}<span class="cab__pedido-txt">Pedido</span><span class="conta" data-pedido-conta hidden></span></a>
+      <a class="cab__pedido" href="${url('/pedido/')}" data-pedido-rotulo aria-label="Pedido"${atual('/pedido/')}><span class="cab__cesto">${icone('saco')}<span class="conta" data-pedido-conta hidden></span></span><span class="cab__pedido-txt">Pedido</span></a>
     </div>
   </div>
   <div class="gaveta" id="menu" data-menu>
@@ -69,7 +69,7 @@ function rodape() {
     </div>
     <nav class="rod__col rod__col--nav" aria-labelledby="rod-atelier">
       <h2 class="rod__titulo" id="rod-atelier">Atelier</h2>
-      <a href="${url('/pecas/')}">Peças</a><a href="${url('/sobre/')}">Sobre mim</a><a href="${url('/pedido/')}">Como encomendar</a>
+      <a href="${url('/pecas/')}">Peças</a><a href="${url('/sobre/')}">Sobre mim</a>
     </nav>
     <div class="rod__col rod__col--redes">
       <h2 class="rod__titulo">Contactos</h2>

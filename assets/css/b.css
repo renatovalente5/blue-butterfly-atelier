@@ -102,7 +102,9 @@ html.rolou .cab { box-shadow: 0 1px 0 var(--fio); }
 .cab__pedido { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 44px; min-width: 44px; text-decoration: none; }
 .cab__pedido-txt { display: none; }
 .conta { display: inline-grid; place-items: center; min-width: 19px; height: 19px; padding: 0 5px; border-radius: 10px; background: var(--rosa); color: var(--tinta); font-size: .75rem; font-weight: 700; line-height: 1; letter-spacing: 0; }
-.cab__pedido .conta { position: absolute; top: 3px; right: -3px; }
+/* o número de peças no canto do cesto (o cesto tem 22 px dentro do botão de 44) */
+.cab__cesto { position: relative; display: inline-flex; }
+.cab__cesto .conta { position: absolute; top: -8px; right: -14px; }
 @media (min-width: 900px) {
   .cab__menu { display: none; }
   .cab__nav { display: flex; gap: 32px; }
@@ -110,13 +112,11 @@ html.rolou .cab { box-shadow: 0 1px 0 var(--fio); }
   .cab__nav a { display: inline-flex; align-items: center; min-height: 44px; }
   .cab__nav a:hover, .cab__pedido:hover .cab__pedido-txt { text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: 8px; }
   .cab__nav a[aria-current], .cab__pedido[aria-current] .cab__pedido-txt { text-decoration-line: underline; text-decoration-style: dashed; text-decoration-color: var(--rosa); text-decoration-thickness: 2px; text-underline-offset: 8px; }
-  /* no computador, o cesto ao lado da palavra «Pedido» */
-  .cab__pedido { gap: 8px; }
+  /* no computador, o cesto ao lado da palavra «Pedido», com o número no canto, um pouco mais pequeno */
+  .cab__pedido { gap: 12px; }
   .cab__pedido .icone { width: 20px; height: 20px; }
   .cab__pedido-txt { display: inline; }
-  .cab__pedido .conta { position: static; display: inline; min-width: 0; height: auto; padding: 0; border-radius: 0; background: none; color: inherit; font-size: inherit; font-weight: inherit; letter-spacing: .04em; }
-  .cab__pedido .conta::before { content: '('; }
-  .cab__pedido .conta::after { content: ')'; }
+  .cab__cesto .conta { top: -9px; right: -9px; min-width: 18px; height: 18px; padding: 0 4px; }
 }
 
 /* sobre a capa: transparente, letras brancas, até descer */
