@@ -434,36 +434,39 @@ html.menu-aberto { overflow: hidden; }
 .texto pre { padding: 16px; border-radius: 8px; border: 1px solid var(--fio); background: #FBF8F2; font: inherit; font-size: .9375rem; white-space: pre-wrap; }
 .por-confirmar { padding: 1px 6px; border-radius: 6px; background: #FFF0C2; color: #5C4300; font-weight: 700; }
 
-/* ——— rodapé: azul-noite; à esquerda o logótipo vertical (a borboleta em cima) e a frase, ao lado as colunas
-   «Atelier» e «Contactos» com títulos cor de céu (no telemóvel, tudo centrado: o logótipo, a frase e, por baixo, as
-   duas colunas lado a lado, cada uma centrada na sua metade; a linha de baixo fica com o «©» à esquerda e as legais
-   à direita) ——— */
-.rod { padding-top: clamp(56px, 7vw, 88px); background: var(--noite); color: #E8EDF5; }
+/* ——— rodapé: azul-noite, tudo ao centro. No computador, três colunas iguais: o logótipo vertical (a borboleta em
+   cima) com a frase, e «Atelier» e «Contactos» (títulos cor de céu) a meio da altura deles; a do meio fica no meio
+   da página. O azul que se vê por cima da borboleta é igual ao que fica por baixo da frase: 64 px, medidos nos
+   pixels a 1280, 1440 e 1920 (o padding de 60 e a margem de 61 descontam o ar do desenho por cima das antenas e o da
+   linha por baixo das letras; pedido do Renato, 7 dez). Até 959 px (telemóvel e tablet), o logótipo e a frase em
+   cima e, por baixo, as duas colunas lado a lado, cada uma centrada na sua metade. A linha de baixo fica com o «©»
+   à esquerda e as legais à direita ——— */
+.rod { padding-top: 60px; background: var(--noite); color: #E8EDF5; }
 .rod a { color: #fff; text-decoration: none; }
 .rod :focus-visible { outline-color: #fff; }
-.rod__dentro { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 1fr) minmax(0, 1fr); gap: 36px 32px; width: min(100% - 2 * var(--margem), var(--largura)); margin-inline: auto; }
+.rod__dentro { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); align-items: center; gap: 36px 32px; width: min(100% - 2 * var(--margem), var(--largura)); margin-inline: auto; }
+.rod__marca-col { display: grid; justify-items: center; text-align: center; }
 .rod__marca { display: inline-block; }
 /* 142 px: as letras ficam do tamanho que tinham na «assinatura» a 76 px (a borboleta ao lado); com a borboleta em
    cima o logótipo cresce para cima e as letras não encolhem (pedido do Renato, 7 dez) */
 .rod__logo { display: block; height: 142px; width: auto; }
-.rod__frase { margin-top: 14px; max-width: 34ch; color: #D5DDEA; }
-.rod__col { display: grid; align-content: start; justify-items: start; }
-.rod__titulo { margin: 0 0 6px; font-family: var(--letra); font-size: .8125rem; font-weight: 700; line-height: 1.4; letter-spacing: .14em; text-transform: uppercase; color: var(--ceu); }
+.rod__frase { margin: 14px auto 0; max-width: 34ch; color: #D5DDEA; }
+.rod__col { display: grid; align-content: start; justify-items: center; text-align: center; }
+/* o espaço entre letras também fica depois da última: o recuo igual põe o título ao meio a sério */
+.rod__titulo { margin: 0 0 6px; font-family: var(--letra); font-size: .8125rem; font-weight: 700; line-height: 1.4; letter-spacing: .14em; text-indent: .14em; text-transform: uppercase; color: var(--ceu); }
 .rod__col a { display: inline-flex; align-items: center; min-height: 44px; }
 .rod__col--nav a { font-family: var(--serifa); font-size: 1.0625rem; font-weight: 500; }
 .rod__col--nav a:hover { text-decoration-line: underline; text-decoration-color: var(--rosa); text-decoration-thickness: 2px; text-underline-offset: 6px; }
 .rod__col--redes a { gap: 8px; font-weight: 700; }
 .rod__col--redes .icone { color: var(--ceu); }
 .rod__col--redes a:hover span { text-decoration: underline; text-underline-offset: 4px; }
-@media (max-width: 699px) {
+.rod__base { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px 16px; width: min(100% - 2 * var(--margem), var(--largura)); margin: 61px auto 0; padding: 18px 0 22px; border-top: 1px solid rgba(255, 255, 255, .18); font-size: .875rem; color: #D5DDEA; }
+@media (max-width: 959px) {
+  .rod { padding-top: clamp(56px, 7vw, 88px); }
   .rod__dentro { grid-template-columns: 1fr 1fr; gap: 32px 16px; text-align: center; }
-  .rod__marca-col { grid-column: 1 / -1; }
-  .rod__frase { margin-inline: auto; }
-  .rod__col { justify-items: center; }
-  /* o espaço entre letras também fica depois da última: o recuo igual põe o título ao meio a sério */
-  .rod__titulo { text-indent: .14em; }
+  .rod__marca-col { display: block; grid-column: 1 / -1; }
+  .rod__base { margin-top: 36px; }
 }
-.rod__base { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px 16px; width: min(100% - 2 * var(--margem), var(--largura)); margin: 36px auto 0; padding: 18px 0 22px; border-top: 1px solid rgba(255, 255, 255, .18); font-size: .875rem; color: #D5DDEA; }
 .rod__copy { flex: none; }
 .rod__legais { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 2px 16px; text-align: right; }
 .rod__legais a { display: inline-flex; align-items: center; min-height: 24px; }
