@@ -284,11 +284,16 @@ ${catalogoJson()}`,
   };
 }
 
+/* A descrição da «Sobre mim» (Google e partilhas): o começo do texto, parágrafo a parágrafo, até ter corpo. O 1.º
+   parágrafo dela é só «Olá, sou a Carina!» (8 dez). */
+const descricaoDoSobre = (ps) => (Array.isArray(ps) ? ps : []).map((p) => String(p ?? '').replace(/\s+/g, ' ').trim()).filter(Boolean)
+  .reduce((d, p) => (d.length >= 80 ? d : `${d} ${p}`.trim()), '');
+
 export function sobre() {
   const s = SOBRE;
   const foto = enquadramento(s, '«Sobre mim»');
   return {
-    caminho: '/sobre/', titulo: 'Sobre mim', descricao: `${LOJA.dona}: ${s.paragrafos[0]}`, classe: 'pg-sobre',
+    caminho: '/sobre/', titulo: 'Sobre mim', descricao: descricaoDoSobre(s.paragrafos), classe: 'pg-sobre',
     corpo: `<section class="seccao seccao--primeira"><div class="contentor sobre">
   <div class="sobre__foto">${img(s.foto, { alt: altFoto(s.foto), sizes: `(min-width: 900px) ${Math.round(380 * foto.zoom)}px, ${Math.round(76 * foto.zoom)}vw`, prioridade: true, atributos: foto.estilo })}</div>
   <div class="sobre__texto">
