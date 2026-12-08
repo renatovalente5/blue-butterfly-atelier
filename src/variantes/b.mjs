@@ -6,7 +6,7 @@
 // borboleta em cima e «by Carina Duarte») e a frase à esquerda e as colunas «Atelier» e «Contactos» ao lado.
 // Letras: Literata (títulos) e Cabin (texto).
 import {
-  LOJA, CATEGORIAS, PECAS, INICIO, SOBRE, COMO, existeFoto, esc, url, img, video, icone, logo, FORA, whatsappUrl, instagramUrl,
+  LOJA, CATEGORIAS, PECAS, INICIO, SOBRE, COMO, VIDEOS, existeFoto, esc, url, img, video, posterUrl, icone, logo, FORA, whatsappUrl, instagramUrl,
   urlPeca, urlCategoria, categoria, pecasDe, altDe, altFoto, enquadramento,
 } from '../util.mjs';
 import { cabeca, atributosHtml, catalogoJson } from '../comum.mjs';
@@ -205,17 +205,26 @@ export function peca(p) {
   const c = categoria(p.categoria);
   const outras = pecasDe(p.categoria).filter((x) => x.id !== p.id).slice(0, 4);
   const pergunta = whatsappUrl(`Olá Carina! Tenho uma pergunta sobre a peça «${p.nome}».`);
-  const varias = p.fotos.length > 1;
+  // A galeria: o vídeo da peça («video» no ficheiro dela; o painel não lhe mexe) à frente das fotografias. O cartão e
+  // a imagem de partilha continuam a ser a 1.ª fotografia.
+  const media = [...(p.video ? [{ video: p.video }] : []), ...p.fotos.map((foto, i) => ({ foto, i }))];
+  const varias = media.length > 1;
+  const slide = (m, k) => (m.video
+    ? `<figure class="galeria__slide media-video" data-slide>${video(m.video)}</figure>`
+    : `<figure class="galeria__slide" data-slide>${img(m.foto, { alt: altDe(p, m.i), sizes: '(min-width: 1100px) 540px, (min-width: 720px) 48vw, 100vw', prioridade: k === 0 })}</figure>`);
+  const mini = (m, k) => (m.video
+    ? `<button type="button" class="galeria__mini galeria__mini--video" data-mostrar="${k}" aria-label="Vídeo"><picture><img src="${posterUrl(m.video)}" width="${VIDEOS[m.video].w}" height="${VIDEOS[m.video].h}" alt="" loading="lazy" decoding="async"></picture></button>`
+    : `<button type="button" class="galeria__mini" data-mostrar="${k}" aria-label="Fotografia ${m.i + 1} de ${p.fotos.length}">${img(m.foto, { alt: '', sizes: '72px' })}</button>`);
   return {
     caminho: `/peca/${p.id}/`, titulo: p.nome, descricao: `${p.nome}. ${p.frase}`, imagem: p.fotos[0], classe: 'pg-peca',
     corpo: `<div class="contentor">
   <nav class="migalhas" aria-label="Estou em"><a href="${url('/pecas/')}">Peças</a><span aria-hidden="true">·</span><a href="${urlCategoria(c)}">${esc(c.nome)}</a></nav>
   <article class="ficha">
     <div class="ficha__galeria${varias ? ' ficha__galeria--varias' : ''}" data-galeria>
-      <div class="galeria__faixa" data-galeria-faixa${varias ? ' tabindex="0" aria-label="Fotografias"' : ''}>
-        ${p.fotos.map((f, i) => `<figure class="galeria__slide" data-slide>${img(f, { alt: altDe(p, i), sizes: '(min-width: 1100px) 540px, (min-width: 720px) 48vw, 100vw', prioridade: i === 0 })}</figure>`).join('')}
+      <div class="galeria__faixa" data-galeria-faixa${varias ? ` tabindex="0" aria-label="${p.video ? 'Vídeo e fotografias' : 'Fotografias'}"` : ''}>
+        ${media.map(slide).join('')}
       </div>
-      ${varias ? `<div class="galeria__minis">${p.fotos.map((f, i) => `<button type="button" class="galeria__mini" data-mostrar="${i}" aria-label="Fotografia ${i + 1} de ${p.fotos.length}">${img(f, { alt: '', sizes: '72px' })}</button>`).join('')}</div>` : ''}
+      ${varias ? `<div class="galeria__minis">${media.map(mini).join('')}</div>` : ''}
     </div>
     <div class="ficha__info">
       <p class="ficha__cat"><a href="${urlCategoria(c)}">${esc(c.nome)}</a></p>
@@ -292,6 +301,10 @@ const descricaoDoSobre = (ps) => (Array.isArray(ps) ? ps : []).map((p) => String
 export function sobre() {
   const s = SOBRE;
   const foto = enquadramento(s, '«Sobre mim»');
+  // A fila do fim: as fotografias (o painel edita-as) e, em 2.º lugar, o vídeo («video» no sobre.json; o painel não
+  // lhe mexe), a passar sozinho como o da capa.
+  const fim = (s.fotos || []).filter(existeFoto).map((f) => `<li>${img(f, { alt: altFoto(f), sizes: '(min-width: 900px) 360px, 64vw' })}</li>`);
+  if (s.video) fim.splice(Math.min(1, fim.length), 0, `<li class="media-video">${video(s.video, { prioridade: false })}</li>`);
   return {
     caminho: '/sobre/', titulo: 'Sobre mim', descricao: descricaoDoSobre(s.paragrafos), classe: 'pg-sobre',
     corpo: `<section class="seccao seccao--primeira"><div class="contentor sobre">
@@ -306,7 +319,7 @@ export function sobre() {
 </div></section>
 <section class="seccao"><div class="contentor">
   <ul class="atelier">
-    ${(s.fotos || []).filter(existeFoto).map((f) => `<li>${img(f, { alt: altFoto(f), sizes: '(min-width: 900px) 360px, 64vw' })}</li>`).join('\n    ')}
+    ${fim.join('\n    ')}
   </ul>
 </div></section>`,
   };

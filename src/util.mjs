@@ -109,24 +109,28 @@ export function ficheirosDeImagem() {
   return fs;
 }
 
-// ——— vídeos das capas (scripts/videos.py) ———
+// ——— vídeos (scripts/videos.py): a capa, a ficha de uma peça e o fim do «Sobre mim» ———
 export const DEITADO = '(min-aspect-ratio: 1/1)';
 export const posterUrl = (nome, paisagem = false) => asset(`/assets/video/${nome}${paisagem ? '-paisagem' : ''}-poster.webp`);
 /**
- * O vídeo de fundo de uma capa: mudo, em ciclo, sem controlos (o site.js só o liga depois do «load» e não o liga com
- * «reduzir movimento»). No ecrã deitado vai a versão «-paisagem» (recortada dos reels, nítida no computador); o poster
- * vai num <picture> por trás, porque o atributo «poster» não muda com a forma do ecrã.
+ * Um vídeo do site: mudo, em ciclo, sem controlos (o site.js só o liga depois do «load», só à vista, e não o liga com
+ * «reduzir movimento»). No ecrã deitado vai a versão «-paisagem», quando há (recortada dos reels, nítida no
+ * computador); o poster vai num <picture> por trás, porque o atributo «poster» não muda com a forma do ecrã.
+ * `prioridade`: o poster carrega logo (a capa, a ficha) ou só perto do ecrã (o fim do «Sobre mim»). O «alt» de
+ * content/videos.json vai num texto escondido, para quem não vê (o <video> fica fora da leitura de ecrã).
  */
-export function video(nome, { classe = '' } = {}) {
+export function video(nome, { classe = '', prioridade = true } = {}) {
   const v = VIDEOS[nome];
   if (!v) throw new Error(`Vídeo desconhecido: ${nome}`);
   const p = v.paisagem;
+  const carga = prioridade ? ' fetchpriority="high"' : ' loading="lazy" decoding="async"';
   const poster = p
-    ? `<picture class="video-poster"><source media="${DEITADO}" srcset="${posterUrl(nome, true)}" width="${p.w}" height="${p.h}"><img src="${posterUrl(nome)}" width="${v.w}" height="${v.h}" alt="" fetchpriority="high"></picture>`
-    : `<picture class="video-poster"><img src="${posterUrl(nome)}" width="${v.w}" height="${v.h}" alt="" fetchpriority="high"></picture>`;
+    ? `<picture class="video-poster"><source media="${DEITADO}" srcset="${posterUrl(nome, true)}" width="${p.w}" height="${p.h}"><img src="${posterUrl(nome)}" width="${v.w}" height="${v.h}" alt=""${carga}></picture>`
+    : `<picture class="video-poster"><img src="${posterUrl(nome)}" width="${v.w}" height="${v.h}" alt=""${carga}></picture>`;
   const fontes = (p ? `<source media="${DEITADO}" src="${asset(`/assets/video/${nome}-paisagem.mp4`)}" type="video/mp4">` : '')
     + `<source src="${asset(`/assets/video/${nome}.mp4`)}" type="video/mp4">`;
-  return `${poster}<video${classe ? ` class="${classe}"` : ''} muted loop playsinline preload="none" width="${v.w}" height="${v.h}" aria-hidden="true" data-video>${fontes}</video>`;
+  const descricao = v.alt ? `<span class="sr">${esc(v.alt)}</span>` : '';
+  return `${descricao}${poster}<video${classe ? ` class="${classe}"` : ''} muted loop playsinline preload="none" width="${v.w}" height="${v.h}" aria-hidden="true" data-video>${fontes}</video>`;
 }
 /** As ligações «preload» do poster (uma para cada forma de ecrã). */
 export function preloadPoster(nome) {

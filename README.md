@@ -9,6 +9,10 @@ A «Linha» e C «Retalho» ficaram no histórico (commit 45c9d3a).
   descrição de cada fotografia; sem ela, o nome da peça) e `videos.json`. Fotografias de origem em `media/fotos/`
   (recortadas das publicações da marca); as versões AVIF/WebP/JPEG saem de `python3 scripts/imagens.py` para
   `.cache/imagens/`.
+- Vídeos: as montagens em `media/videos/` (fora do git) → `python3 scripts/videos.py` → `assets/video/` (vídeo e
+  poster) e `content/videos.json` (medidas e `alt`, a descrição, escrita à mão). Usam-nos a capa, a ficha de uma peça
+  (`"video"` no ficheiro dela, à frente das fotografias: os guardanapos) e o fim do «Sobre mim» (`"video"` no
+  `sobre.json`, em 2.º lugar na fila). O backoffice não mexe nos vídeos.
 - As peças mostram a fotografia inteira (4:5). Os três círculos (as categorias, «O atelier» da página inicial e a
   fotografia de «Sobre mim») enquadram-na com dois campos ao lado da fotografia: `foco` («X% Y%», o ponto que fica à
   vista) e `zoom` (de 1 a 3, à volta desse ponto). O backoffice deixa ajustá-los com a pré-visualização do círculo.

@@ -300,6 +300,12 @@ html.menu-aberto { overflow: hidden; }
 .galeria__slide { scroll-snap-align: start; min-width: 0; }
 .galeria__slide picture, .galeria__slide img { width: 100%; height: 100%; }
 .galeria__slide img { object-fit: cover; }
+/* Os vídeos pequenos (o da ficha de uma peça e o do fim do «Sobre mim»): o poster por baixo e o vídeo por cima, que
+   aparece quando toca (o site.js só o liga à vista e nunca com «reduzir movimento»). */
+.media-video { position: relative; overflow: hidden; }
+.media-video .video-poster, .media-video .video-poster img, .media-video video { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.media-video video { opacity: 0; transition: opacity .6s; }
+.media-video video.a-tocar { opacity: 1; }
 .galeria__minis { display: flex; justify-content: center; gap: 2px; }
 .galeria__mini { display: inline-grid; place-items: center; width: 24px; height: 24px; }
 .galeria__mini picture { display: none; }
@@ -314,6 +320,9 @@ html.menu-aberto { overflow: hidden; }
   .galeria__mini img { width: 100%; height: 100%; object-fit: cover; }
   .galeria__mini:hover { opacity: 1; }
   .galeria__mini.atual { opacity: 1; outline: 2px solid var(--tinta); outline-offset: 2px; }
+  /* a miniatura do vídeo: o primeiro fotograma com um ▶ */
+  .galeria__mini--video { position: relative; }
+  .galeria__mini--video::after { content: ''; position: absolute; inset: 0; margin: auto; width: 26px; height: 26px; border-radius: 50%; background: rgb(255 255 255 / .92) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 12'%3E%3Cpath d='M0 0l10 6-10 6z' fill='%232B3C5E'/%3E%3C/svg%3E") 56% 50% / 9px no-repeat; box-shadow: 0 1px 4px rgb(0 0 0 / .25); }
   .ficha__info { position: sticky; top: calc(var(--cab) + 24px); }
 }
 .ficha__cat a { display: inline-flex; align-items: center; min-height: 28px; font-size: .8125rem; font-weight: 700; letter-spacing: .16em; text-transform: uppercase; color: var(--azul); text-decoration: none; }

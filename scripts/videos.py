@@ -1,8 +1,11 @@
 #!/usr/bin/env python3
-"""Os vídeos das capas: de media/videos/<nome>.mp4 para assets/video/<nome>.mp4 + <nome>-poster.webp e content/videos.json.
+"""Os vídeos do site: de media/videos/<nome>.mp4 para assets/video/<nome>.mp4 + <nome>-poster.webp e content/videos.json.
 
-O poster é o primeiro fotograma (o vídeo começa nele, sem salto). A ordem em content/videos.json é a ordem dos nomes.
-<nome>-paisagem.mp4 é a versão deitada do mesmo vídeo, para os ecrãs largos (fica em «paisagem» no <nome>).
+Usam-nos a capa (capa-costura), a ficha de uma peça («video» no ficheiro da peça) e o fim do «Sobre mim» («video» em
+content/paginas/sobre.json). O poster é o primeiro fotograma (o vídeo começa nele, sem salto). A ordem em
+content/videos.json é a ordem dos nomes. <nome>-paisagem.mp4 é a versão deitada do mesmo vídeo, para os ecrãs largos
+(fica em «paisagem» no <nome>). A descrição de cada vídeo («alt», para quem não vê) escreve-se à mão em
+content/videos.json e fica de uma vez para a outra.
 
     python3 scripts/videos.py
 """
@@ -21,6 +24,8 @@ def medidas(src):
     out = subprocess.run(['ffprobe', '-v', 'error', '-select_streams', 'v:0', '-show_entries', 'stream=width,height',
                           '-of', 'csv=p=0', src], capture_output=True, text=True, check=True).stdout
     return tuple(map(int, out.strip().split(',')[:2]))
+JSON = os.path.join(RAIZ, 'content', 'videos.json')
+antes = json.load(open(JSON)) if os.path.exists(JSON) else {}
 saida = {}
 for n in nomes:
     src = os.path.join(ORIGEM, n + '.mp4')
@@ -34,9 +39,11 @@ for n in nomes:
     if n.endswith('-paisagem'):
         continue
     saida[n] = {'w': w, 'h': h}
+    if antes.get(n, {}).get('alt'):
+        saida[n]['alt'] = antes[n]['alt']
 for n in nomes:
     if n.endswith('-paisagem') and n.removesuffix('-paisagem') in saida:
         w, h = medidas(os.path.join(ORIGEM, n + '.mp4'))
         saida[n.removesuffix('-paisagem')]['paisagem'] = {'w': w, 'h': h}
-json.dump(saida, open(os.path.join(RAIZ, 'content', 'videos.json'), 'w'), indent=1)
+json.dump(saida, open(JSON, 'w'), indent=1, ensure_ascii=False)
 print(len(saida), 'vídeos em assets/video/')

@@ -1,4 +1,9 @@
 {
+ "bordado-borboleta": {
+  "w": 478,
+  "h": 598,
+  "alt": "A máquina a bordar uma borboleta com flores num tecido preto"
+ },
  "capa-costura": {
   "w": 720,
   "h": 1280,
@@ -6,5 +11,10 @@
    "w": 1920,
    "h": 1080
   }
+ },
+ "guardanapos-logotipo": {
+  "w": 720,
+  "h": 900,
+  "alt": "O logótipo da Quinta Progresso a ser bordado à máquina em guardanapos brancos"
  }
 }
