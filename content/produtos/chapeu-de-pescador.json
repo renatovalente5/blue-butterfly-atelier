@@ -1,0 +1,12 @@
+{
+  "nome": "Chapéu de pescador",
+  "categoria": "acessorios",
+  "ordem": 37,
+  "frase": "Feito à mão, num tecido à escolha.",
+  "personalizar": [
+    "Tecido"
+  ],
+  "fotos": [
+    "chapeu-1"
+  ]
+}

@@ -1,7 +1,7 @@
 {
   "nome": "Bastidor «Mesmo longe»",
   "categoria": "presentes",
-  "ordem": 28,
+  "ordem": 38,
   "frase": "Os vossos dois lugares ligados por uma linha e um coração, com nomes, datas ou uma frase.",
   "personalizar": [
     "Lugares",
@@ -9,6 +9,7 @@
   ],
   "fotos": [
     "bastidor-1",
-    "bastidor-2"
+    "bastidor-2",
+    "bastidor-3"
   ]
 }

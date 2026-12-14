@@ -1,0 +1,17 @@
+{
+  "nome": "Bibe para a escola",
+  "categoria": "criancas",
+  "ordem": 15,
+  "frase": "De manga comprida e com bolsos, num estampado alegre e na cor que escolher.",
+  "personalizar": [
+    "Cores",
+    "Tecido"
+  ],
+  "fotos": [
+    "bibe-1",
+    "bibe-2",
+    "bibe-3",
+    "bibe-4",
+    "bibe-5"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "nome": "Saquinhos de agradecimento",
+  "categoria": "presentes",
+  "ordem": 44,
+  "frase": "Com uma mensagem ou uma inicial bordada, para agradecer a quem é especial.",
+  "personalizar": [
+    "Frase",
+    "Inicial"
+  ],
+  "fotos": [
+    "saquinhos-1"
+  ]
+}

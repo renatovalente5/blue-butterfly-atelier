@@ -1,0 +1,13 @@
+{
+  "nome": "Necessaire com frase",
+  "categoria": "acessorios",
+  "ordem": 32,
+  "frase": "Acolchoada, com a frase que quiser bordada à frente.",
+  "personalizar": [
+    "Frase",
+    "Cores"
+  ],
+  "fotos": [
+    "necessaire-frase-1"
+  ]
+}

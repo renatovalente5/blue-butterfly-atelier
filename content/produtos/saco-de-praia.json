@@ -1,0 +1,12 @@
+{
+  "nome": "Saco de praia",
+  "categoria": "acessorios",
+  "ordem": 33,
+  "frase": "Em rede, com alças em tecido e uma bolsinha a condizer.",
+  "personalizar": [
+    "Tecido"
+  ],
+  "fotos": [
+    "saco-praia-1"
+  ]
+}

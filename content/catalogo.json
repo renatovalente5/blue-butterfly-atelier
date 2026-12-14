@@ -11,7 +11,7 @@
     {
       "id": "criancas",
       "nome": "Crianças",
-      "frase": "Mochilas, lancheiras, estojos e roupa bordada para a escola e para brincar.",
+      "frase": "Mochilas, lancheiras, estojos, bibes e roupa bordada para a escola e para brincar.",
       "foto": "estojo-raposa-1",
       "foco": "50% 100%",
       "zoom": 1
@@ -19,7 +19,7 @@
     {
       "id": "acessorios",
       "nome": "Acessórios",
-      "frase": "Porta-moedas, necessaires e carteiras em tecidos escolhidos a dedo.",
+      "frase": "Porta-moedas, necessaires, bolsas e acessórios para o cabelo, em tecidos escolhidos a dedo.",
       "foto": "porta-moedas-1",
       "foco": "50% 65%",
       "zoom": 1.1
@@ -35,7 +35,7 @@
     {
       "id": "empresas",
       "nome": "Empresas",
-      "frase": "Fardas, toalhas e guardanapos com o logótipo da sua marca.",
+      "frase": "Fardas, toalhas, guardanapos e necessaires com o logótipo da sua marca.",
       "foto": "fardas-1",
       "foco": "50% 100%",
       "zoom": 1

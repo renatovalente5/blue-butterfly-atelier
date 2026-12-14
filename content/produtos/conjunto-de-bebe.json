@@ -1,0 +1,16 @@
+{
+  "nome": "Conjunto de bebé",
+  "categoria": "bebe",
+  "ordem": 4,
+  "frase": "Várias peças no mesmo tecido, do cesto ao prende-chupeta, com o nome do bebé bordado.",
+  "personalizar": [
+    "Tecidos",
+    "Nome"
+  ],
+  "fotos": [
+    "conjunto-bebe-1",
+    "conjunto-bebe-2",
+    "conjunto-bebe-3",
+    "conjunto-bebe-4"
+  ]
+}

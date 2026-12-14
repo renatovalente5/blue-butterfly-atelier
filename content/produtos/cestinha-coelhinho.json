@@ -1,12 +1,13 @@
 {
   "nome": "Cestinha «Coelhinho»",
   "categoria": "criancas",
-  "ordem": 16,
+  "ordem": 18,
   "frase": "Para a caça aos ovos, ou para guardar escovas, pincéis e miminhos do bebé.",
   "personalizar": [
     "Nome"
   ],
   "fotos": [
+    "cestinha-2",
     "cestinha-1"
   ]
 }

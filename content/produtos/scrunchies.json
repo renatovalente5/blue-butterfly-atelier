@@ -1,12 +1,16 @@
 {
   "nome": "Scrunchies",
   "categoria": "acessorios",
-  "ordem": 27,
-  "frase": "Elásticos de cabelo em tecido, em dourado e verde-oliva.",
+  "ordem": 34,
+  "frase": "Elásticos de cabelo em tecido, do dourado ao veludo preto.",
   "personalizar": [
     "Tecido"
   ],
   "fotos": [
-    "scrunchies-1"
+    "scrunchies-2",
+    "scrunchies-3",
+    "scrunchies-4",
+    "scrunchies-5",
+    "scrunchies-6"
   ]
 }

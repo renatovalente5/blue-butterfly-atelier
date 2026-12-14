@@ -1,0 +1,14 @@
+{
+  "nome": "Porta-chaves",
+  "categoria": "acessorios",
+  "ordem": 24,
+  "frase": "De pulso ou com laço, em tecido e com pendentes a condizer.",
+  "personalizar": [
+    "Tecido",
+    "Frase"
+  ],
+  "fotos": [
+    "porta-chaves-1",
+    "porta-chaves-2"
+  ]
+}
