@@ -87,7 +87,7 @@ ${identificacao}
   <li><strong>A lista do pedido:</strong> as peças que junta ao pedido ficam guardadas só no seu browser (armazenamento local), para não as perder entre páginas. Só me chegam quando envia a mensagem. Não uso cookies nem estatísticas.</li>
 </ul>
 <h2>A quem os damos</h2>
-${destinatariosHtml({ alojamento: 'github-pages', email: 'google', whatsapp: true, instagram: true }, { formato: 'lista' })}
+${destinatariosHtml({ alojamento: 'cloudflare', dns: 'cloudflare', email: 'google', whatsapp: true, instagram: true }, { formato: 'lista' })}
 <h2>Os seus direitos</h2>
 ${email ? direitosHtml({ email }) : direitosHtml({ email: 'por-confirmar@exemplo.invalid' }).replace(/<a href="mailto:por-confirmar@exemplo\.invalid">por-confirmar@exemplo\.invalid<\/a>/, porConfirmar('email'))}`,
     },

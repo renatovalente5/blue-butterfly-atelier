@@ -33,7 +33,8 @@ A «Linha» e C «Retalho» ficaram no histórico (commit 45c9d3a).
     node scripts/servir.mjs 8986 _site          # http://127.0.0.1:8986/
     node scripts/capturas.mjs                   # capturas e verificações (Playwright do ~/Websites/carimbo)
 
-Cada envio para a `main` publica no GitHub Pages (`.github/workflows/publicar.yml`), com `noindex`.
+Cada envio para a `main` publica num Worker da Cloudflare só de ficheiros, `blue-butterfly-atelier-site`, na rota
+`bluebutterflyatelier.pt/*` (`.github/workflows/publicar.yml`), com `noindex`. Desde 14 dez 2026; antes o GitHub Pages.
 
 ## Por confirmar com a marca
 
