@@ -1,0 +1,14 @@
+{
+  "nome": "Mochila com nome",
+  "categoria": "criancas",
+  "ordem": 16,
+  "frase": "Com o nome bordado à frente, bolsos de folhos dos lados e laços nos fechos.",
+  "personalizar": [
+    "Nome",
+    "Tecidos"
+  ],
+  "fotos": [
+    "mochila-nome-1",
+    "mochila-nome-2"
+  ]
+}
