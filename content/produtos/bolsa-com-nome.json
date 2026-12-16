@@ -1,0 +1,14 @@
+{
+  "nome": "Bolsa com nome",
+  "categoria": "bebe",
+  "ordem": 6,
+  "frase": "Com aba de folhos e o nome do bebé bordado, a condizer com o conjunto.",
+  "personalizar": [
+    "Tecidos",
+    "Nome"
+  ],
+  "fotos": [
+    "bolsa-nome-1",
+    "bolsa-nome-2"
+  ]
+}

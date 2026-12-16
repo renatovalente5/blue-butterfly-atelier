@@ -1,0 +1,13 @@
+{
+  "nome": "Bibe aos quadradinhos",
+  "categoria": "criancas",
+  "ordem": 20,
+  "frase": "O bibe de sempre, com gola redonda e um bolso à frente.",
+  "personalizar": [
+    "Cores"
+  ],
+  "fotos": [
+    "bibe-quadrados-1",
+    "bibe-quadrados-2"
+  ]
+}

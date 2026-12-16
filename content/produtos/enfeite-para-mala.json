@@ -1,0 +1,12 @@
+{
+  "nome": "Enfeite para mala",
+  "categoria": "acessorios",
+  "ordem": 30,
+  "frase": "Um laço de tecido com pendentes, para pendurar na mala ou nas chaves.",
+  "personalizar": [
+    "Tecido"
+  ],
+  "fotos": [
+    "enfeite-mala-1"
+  ]
+}

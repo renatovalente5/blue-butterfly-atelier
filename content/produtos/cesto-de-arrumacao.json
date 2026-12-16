@@ -1,0 +1,13 @@
+{
+  "nome": "Cesto de arrumação",
+  "categoria": "bebe",
+  "ordem": 5,
+  "frase": "De tecido e com folhos, para as fraldas, os cremes ou os brinquedos.",
+  "personalizar": [
+    "Tecidos"
+  ],
+  "fotos": [
+    "cesto-1",
+    "cesto-2"
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "nome": "Necessaire de homem",
+  "categoria": "acessorios",
+  "ordem": 42,
+  "frase": "Alta e lisa, para levar o essencial da barba e do banho.",
+  "personalizar": [
+    "Cores",
+    "Inicial"
+  ],
+  "fotos": [
+    "necessaire-homem-1"
+  ]
+}

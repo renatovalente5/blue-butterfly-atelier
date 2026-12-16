@@ -1,8 +1,8 @@
 {
   "nome": "Necessaires pequenas",
   "categoria": "acessorios",
-  "ordem": 31,
-  "frase": "Para a mala ou para a viagem, com coração, inicial ou pérolas.",
+  "ordem": 38,
+  "frase": "Para a mala ou para a viagem, lisas, estampadas ou com pérolas.",
   "personalizar": [
     "Cores",
     "Inicial"
@@ -10,8 +10,8 @@
   "fotos": [
     "necessaires-pequenas-1",
     "necessaires-pequenas-2",
-    "necessaires-pequenas-3",
     "necessaires-pequenas-4",
-    "necessaires-pequenas-5"
+    "necessaires-pequenas-5",
+    "necessaires-pequenas-3"
   ]
 }

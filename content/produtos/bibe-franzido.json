@@ -1,0 +1,14 @@
+{
+  "nome": "Bibe franzido",
+  "categoria": "criancas",
+  "ordem": 19,
+  "frase": "Com pala lisa, franzido à frente e dois bolsos grandes.",
+  "personalizar": [
+    "Cores",
+    "Tecido"
+  ],
+  "fotos": [
+    "bibe-franzido-1",
+    "bibe-franzido-2"
+  ]
+}
