@@ -12,6 +12,7 @@ import {
 import { cabeca, atributosHtml, catalogoJson } from '../comum.mjs';
 import { contactos } from '../textos.mjs';
 import { livroReclamacoes } from '../../legal-comum/index.mjs';
+import { assinatura } from '../assinatura-r-digital.mjs';
 
 export const variante = {
   nome: 'Bastidor',
@@ -81,6 +82,7 @@ function rodape() {
     <span class="rod__copy">© ${ANO} ${esc(LOJA.nome)}</span>
     <span class="rod__legais"><a href="${url('/termos/')}">Termos</a><a href="${url('/privacidade/')}">Privacidade</a>${livroReclamacoes({ variante: 'discreto', icone: false, classe: 'rod__livro' })}</span>
   </div>
+  ${assinatura({ tom: 'escuro' })}
 </footer>`;
 }
 
