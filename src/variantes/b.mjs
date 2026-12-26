@@ -6,8 +6,8 @@
 // borboleta em cima e «by Carina Duarte») e a frase à esquerda e as colunas «Atelier» e «Contactos» ao lado.
 // Letras: Literata (títulos) e Cabin (texto).
 import {
-  LOJA, CATEGORIAS, PECAS, INICIO, SOBRE, COMO, VIDEOS, existeFoto, esc, url, img, video, posterUrl, icone, logo, FORA, whatsappUrl, instagramUrl,
-  urlPeca, urlCategoria, categoria, pecasDe, altDe, altFoto, enquadramento,
+  LOJA, PECAS, INICIO, SOBRE, COMO, VIDEOS, existeFoto, esc, url, img, video, posterUrl, icone, logo, FORA, whatsappUrl, instagramUrl,
+  urlPeca, urlCategoria, categoria, pecasDe, comPecas, juntarTextos, altDe, altFoto, enquadramento,
 } from '../util.mjs';
 import { cabeca, atributosHtml, catalogoJson } from '../comum.mjs';
 import { contactos } from '../textos.mjs';
@@ -54,7 +54,7 @@ function cabecalho(pagina) {
       <a href="${url('/sobre/')}">Sobre mim</a>
       <a href="${url('/pedido/')}">Pedido <span class="conta" data-pedido-conta hidden></span></a>
     </nav>
-    <ul class="gaveta__cats" aria-label="Categorias">${CATEGORIAS.map((c) => `<li><a href="${urlCategoria(c)}">${esc(c.nome)}</a></li>`).join('')}</ul>
+    <ul class="gaveta__cats" aria-label="Categorias">${comPecas().map((c) => `<li><a href="${urlCategoria(c)}">${esc(c.nome)}</a></li>`).join('')}</ul>
     <a class="ligacao gaveta__wa" href="${whatsappUrl()}" ${FORA}>${icone('whatsapp')}Falar no WhatsApp</a>
   </div>
 </header>`;
@@ -131,9 +131,9 @@ export function inicio() {
   <div class="capa__media">${video('capa-costura', { classe: 'capa__video' })}</div>
   <div class="capa__veu" aria-hidden="true"></div>
   <div class="capa__texto">
-    <p class="capa__sobre">${esc(t.capa.sobretitulo)}</p>
+    ${t.capa.sobretitulo?.trim() ? `<p class="capa__sobre">${esc(t.capa.sobretitulo)}</p>` : ''}
     <h1 id="capa-titulo">${esc(t.capa.titulo)}</h1>
-    <p class="capa__frase">${esc(t.capa.frase)}</p>
+    ${t.capa.frase?.trim() ? `<p class="capa__frase">${esc(t.capa.frase)}</p>` : ''}
     <div class="capa__acoes">
       <a class="botao botao--claro" href="${url('/pecas/')}">Ver as peças</a>
       <a class="capa__wa" href="${whatsappUrl('Olá Carina! Gostava de encomendar uma peça.')}" ${FORA}>Falar no WhatsApp${icone('seta')}</a>
@@ -144,11 +144,11 @@ export function inicio() {
 <section class="seccao seccao--cats" aria-labelledby="cats-titulo">
   <div class="contentor">
     <h2 class="seccao__titulo" id="cats-titulo">${esc(t.categorias.titulo)}</h2>
-    <ul class="aros">${CATEGORIAS.map((c) => aro(c)).join('')}</ul>
+    <ul class="aros">${comPecas().map((c) => aro(c)).join('')}</ul>
   </div>
 </section>
 
-<section class="seccao seccao--destaques" aria-labelledby="dest-titulo">
+${destaques.length ? `<section class="seccao seccao--destaques" aria-labelledby="dest-titulo">
   <div class="contentor fila" data-fila>
     <div class="fila__topo">
       <h2 class="seccao__titulo" id="dest-titulo">${esc(t.destaques.titulo)}</h2>
@@ -160,14 +160,14 @@ export function inicio() {
     </div>
     <div class="fila__faixa" data-fila-faixa role="list" aria-label="${esc(t.destaques.titulo)}">${destaques.map((p) => `<div role="listitem">${cartao(p, { sizes: '(min-width: 1100px) 270px, (min-width: 700px) 30vw, 64vw' })}</div>`).join('')}</div>
   </div>
-</section>
+</section>` : ''}
 
 <section class="seccao seccao--atelier" aria-labelledby="atelier-titulo">
   <div class="contentor atelier-curto">
     <div class="atelier-curto__foto">${img(t.atelier.foto, { alt: altFoto(t.atelier.foto), sizes: `(min-width: 800px) ${Math.round(360 * atelier.zoom)}px, ${Math.round(72 * atelier.zoom)}vw`, atributos: atelier.estilo })}</div>
     <div class="atelier-curto__texto">
       <h2 class="sr" id="atelier-titulo">O atelier</h2>
-      <blockquote><p>${esc(t.atelier.frase)}</p></blockquote>
+      ${t.atelier.frase?.trim() ? `<blockquote><p>${esc(t.atelier.frase)}</p></blockquote>` : ''}
       <p class="atelier-curto__quem">${esc(LOJA.dona)}</p>
       <a class="ligacao" href="${url('/sobre/')}">Conhecer o atelier${icone('seta')}</a>
     </div>
@@ -181,7 +181,7 @@ export function pecas(cat) {
   const caminho = cat ? `/pecas/${cat.id}/` : '/pecas/';
   return {
     caminho, titulo: cat ? cat.nome : 'Peças', classe: 'pg-pecas', imagem: cat ? cat.foto : undefined,
-    descricao: cat ? `${cat.nome}: ${cat.frase}` : 'Todas as peças da Blue Butterfly Atelier: para bebé, criança, presentes e empresas, feitas por encomenda.',
+    descricao: cat ? juntarTextos(': ', cat.nome, cat.frase) : 'Todas as peças da Blue Butterfly Atelier: para bebé, criança, presentes e empresas, feitas por encomenda.',
     corpo: `<div class="contentor loja">
   <div class="loja__topo">
     <h1 data-troca-titulo="titulo">${esc(cat ? cat.nome : 'Peças')}</h1>
@@ -191,7 +191,7 @@ export function pecas(cat) {
     <p class="loja__rotulo" aria-hidden="true">Categorias</p>
     <nav class="loja__cats" data-separadores aria-label="Categorias">
       <a href="${urlCategoria(null)}"${cat ? '' : ' aria-current="page"'}>Todas</a>
-      ${CATEGORIAS.map((c) => `<a href="${urlCategoria(c)}"${cat && cat.id === c.id ? ' aria-current="page"' : ''}>${esc(c.nome)}</a>`).join('')}
+      ${comPecas(cat?.id).map((c) => `<a href="${urlCategoria(c)}"${cat && cat.id === c.id ? ' aria-current="page"' : ''}>${esc(c.nome)}</a>`).join('')}
     </nav>
   </div>
   <div class="loja__painel" data-painel aria-live="polite">
@@ -216,7 +216,7 @@ export function peca(p) {
     ? `<button type="button" class="galeria__mini galeria__mini--video" data-mostrar="${k}" aria-label="Vídeo"><picture><img src="${posterUrl(m.video)}" width="${VIDEOS[m.video].w}" height="${VIDEOS[m.video].h}" alt="" loading="lazy" decoding="async"></picture></button>`
     : `<button type="button" class="galeria__mini" data-mostrar="${k}" aria-label="Fotografia ${m.i + 1} de ${p.fotos.length}">${img(m.foto, { alt: '', sizes: '72px' })}</button>`);
   return {
-    caminho: `/peca/${p.id}/`, titulo: p.nome, descricao: `${p.nome}. ${p.frase}`, imagem: p.fotos[0], classe: 'pg-peca',
+    caminho: `/peca/${p.id}/`, titulo: p.nome, descricao: juntarTextos('. ', p.nome, p.frase), imagem: p.fotos[0], classe: 'pg-peca',
     corpo: `<div class="contentor">
   <nav class="migalhas" aria-label="Estou em"><a href="${url('/pecas/')}">Peças</a><span aria-hidden="true">·</span><a href="${urlCategoria(c)}">${esc(c.nome)}</a></nav>
   <article class="ficha">

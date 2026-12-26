@@ -57,7 +57,7 @@ conferir(![{ foco: '101% 0%' }, { foco: '50%' }, { foco: '50% 50% ' }, { foco: 5
 
 // as peças
 { const c = copia(base); c.produtos[umaPeca].fotos = []; conferir(tem(c, `neutraliza produto:${umaPeca}:fotos`), 'uma peça sem fotografias sai do site'); }
-{ const c = copia(base); c.produtos[umaPeca].fotos = []; c.produtos[umaPeca].publicado = false; conferir(!chaves(c).some((l) => l.includes(`produto:${umaPeca}`)), 'uma peça fora do site não dá problemas'); }
+{ const c = copia(base); c.produtos[umaPeca].fotos = []; c.produtos[umaPeca].publicado = false; conferir(!chaves(c).some((l) => l.includes(`produto:${umaPeca}:`)), 'uma peça fora do site não dá problemas'); }
 { const c = copia(base); c.produtos[umaPeca].categoria = 'nao-existe'; conferir(tem(c, `neutraliza produto:${umaPeca}:categoria`), 'uma peça numa categoria que não existe sai do site'); }
 { const c = copia(base); c.produtos[umaPeca].nome = ' '; conferir(tem(c, `neutraliza produto:${umaPeca}:nome`), 'uma peça sem nome sai do site'); }
 { const c = copia(base); c.produtos[umaPeca].fotos = ['nao-existe']; conferir(tem({ ...c, ficheiros }, `neutraliza produto:${umaPeca}:foto`), 'uma peça com uma fotografia que não está em media/fotos/ sai do site'); }

@@ -54,6 +54,11 @@ export const absoluto = (endereco) => (/^https?:/.test(endereco) ? endereco : `$
 // ——— peças e categorias ———
 export const categoria = (id) => CATEGORIAS.find((c) => c.id === id);
 export const pecasDe = (id) => PECAS.filter((p) => p.categoria === id);
+// As categorias que se mostram nos círculos, no menu e nos separadores: as que têm alguma peça no site (a Carina pode
+// tirar todas as de uma) e a da página aberta («aqui»). A página de cada uma continua no seu endereço.
+export const comPecas = (aqui = null) => (PECAS.length ? CATEGORIAS.filter((c) => c.id === aqui || pecasDe(c.id).length) : CATEGORIAS);
+// Um texto para o Google com o que há: sem a frase, fica o nome («Presentes», e não «Presentes: »).
+export const juntarTextos = (separador, ...textos) => textos.filter((t) => typeof t === 'string' && t.trim()).join(separador);
 export const urlPeca = (p) => url(`/peca/${p.id}/`);
 export const urlCategoria = (c) => url(c ? `/pecas/${c.id || c}/` : '/pecas/');
 /**
