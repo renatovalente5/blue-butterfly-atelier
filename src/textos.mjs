@@ -79,7 +79,7 @@ export function paginasLegais() {
 <h2>1. Quem vende</h2>
 ${identificacao}
 <h2>2. Como se faz a encomenda</h2>
-${COMO_SE_FAZ_A_ENCOMENDA({ canal: 'whatsapp', urlTermos: url('/termos/') })}
+${COMO_SE_FAZ_A_ENCOMENDA({ canal: 'whatsapp', urlTermos: url('/termos/'), arquivo: 'o tempo que a lei obriga' })}
 <h2>3. Preços</h2>
 <p>As peças são feitas por encomenda e o preço depende da personalização. O preço de cada peça, com os impostos incluídos, e os portes estão no resumo que lhe envio antes de confirmar.</p>
 <h2>4. Peças personalizadas</h2>
@@ -104,7 +104,7 @@ ${ralHtml({ ambito: 'nacional' })}
 ${identificacao}
 <h2>Que dados e para quê</h2>
 <ul>
-  <li><strong>Pedidos e mensagens:</strong> o que me escreve no WhatsApp, no Instagram ou por email (o seu nome, o contacto e o texto das peças), para responder, fazer a encomenda e faturá-la. As encomendas guardam-se 10 anos, como a lei fiscal obriga; as mensagens sem encomenda, enquanto fizerem falta para responder.</li>
+  <li><strong>Pedidos e mensagens:</strong> o que me escreve no WhatsApp, no Instagram ou por email (o seu nome, o contacto e o texto das peças), para responder, fazer a encomenda e faturá-la. As encomendas guardam-se o tempo que a lei obriga, e as faturas 10 anos; as mensagens sem encomenda, enquanto fizerem falta para responder.</li>
   <li><strong>A lista do pedido:</strong> as peças que junta ao pedido ficam guardadas só no seu browser (armazenamento local), para não as perder entre páginas. Só me chegam quando envia a mensagem. Não uso cookies.</li>
   <li><strong>Visitas:</strong> para saber quantas são, conto as páginas vistas no próprio site, sem guardar nada no seu browser nem o endereço IP: só a página, de onde veio a visita (por exemplo, do Google) e o país (interesse legítimo).</li>
 </ul>
