@@ -5,8 +5,8 @@
 // no rodapé, discreto; a morada e o «a lei obriga» não se pedem à cliente antes de ela pagar o site.
 // A garantia vai sem a frase do «feito à mão» (dizia que as variações vêm descritas na ficha de cada peça, e não vêm).
 import {
-  LIVRE_RESOLUCAO, SEM_LIVRE_RESOLUCAO_PERSONALIZADO, FORMULARIO_LIVRE_RESOLUCAO, COMO_SE_FAZ_A_ENCOMENDA,
-  textoGarantia, ralHtml, destinatariosHtml, direitosHtml, LIVRO_URL,
+  LIVRE_RESOLUCAO, SEM_LIVRE_RESOLUCAO_PERSONALIZADO, FORMULARIO_LIVRE_RESOLUCAO, formularioLivreResolucao, COMO_SE_FAZ_A_ENCOMENDA,
+  textoGarantia, ralHtml, destinatariosHtml, direitosHtml, LIVRO_URL, avisoDe, avisosPeloNome,
 } from '../legal-comum/index.mjs';
 import { LOJA, esc, url, FORA, porConfirmar, instagramDM, whatsappUrl, telefoneLegivel } from './util.mjs';
 
@@ -27,11 +27,32 @@ function inseparaveis(html) {
   )).join('');
 }
 
+// O email foi deduzido do nome do Instagram e a Carina ainda não o confirmou (loja.json › emailPorConfirmar):
+// até lá não se publica (podia ser de outra pessoa) e aparece «[por confirmar: email]», como o NIF e a morada.
+const emailDaLoja = () => (LOJA.emailPorConfirmar ? '' : (LOJA.empresa.email || LOJA.email));
+
+// ——— O que a lei pede na ficha de cada peça, antes do pedido (27 dez 2026) ———
+/** Quem faz a peça, com a morada e o email (enquanto não os há, a ligação para «Quem vende»). As peças de vestir, as
+    toalhas e os guardanapos compram-se feitos e levam o bordado: «Bordado por». */
+export function quemFaz(p) {
+  const morada = LOJA.empresa.morada?.trim();
+  const email = emailDaLoja();
+  return {
+    rotulo: /^(body|camisola|sweatshirt|t-shirt|toalhas?|fardas?|guardanapos?)\b/i.test(p.nome) ? 'Bordado por' : 'Feito por',
+    html: [esc(LOJA.nome), morada && esc(morada), email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : `<a href="${url('/termos/')}">Contactos</a>`].filter(Boolean).join(' · '),
+  };
+}
+/** Os avisos de segurança que o nome ou a frase da peça pedem ('' se nenhum); uma peça nova no painel traz logo o seu. */
+export function avisoDaPeca(p) {
+  const chaves = avisosPeloNome([p.nome, p.frase || '']);
+  if (/naninha/i.test(p.nome)) chaves.push('roupa-de-berco');
+  return chaves.length ? avisoDe(chaves) : '';
+}
+
 export function paginasLegais() {
   const e = LOJA.empresa;
-  // O email foi deduzido do nome do Instagram e a Carina ainda não o confirmou (loja.json › emailPorConfirmar):
-  // até lá não se publica (podia ser de outra pessoa) e aparece «[por confirmar: email]», como o NIF e a morada.
-  const email = LOJA.emailPorConfirmar ? '' : (e.email || LOJA.email);
+  const email = emailDaLoja();
+  const formulario = e.nome && e.morada && email ? formularioLivreResolucao({ nome: e.nome, morada: e.morada, email }) : FORMULARIO_LIVRE_RESOLUCAO;
   const emailHtml = email ? `<a href="mailto:${esc(email)}">${esc(email)}</a>` : porConfirmar('email');
   // rótulo numa coluna e valor noutra: o valor longo (ou a nota do WhatsApp) não desce para debaixo do rótulo
   const linha = (rotulo, html) => `<li><span class="identificacao__rotulo">${rotulo}</span><span class="identificacao__valor">${html}</span></li>`;
@@ -48,7 +69,7 @@ export function paginasLegais() {
   // em vez de lhos perguntar: o pedido segue pelo WhatsApp e é aí que ela os diz, peça a peça.
   const prazoEntrega = LOJA.prazo || LOJA.entrega
     ? `<p>Prazo: ${prazo}. Entrega: ${entrega}.</p>`
-    : '<p>O prazo e a forma de entrega dependem da peça e estão no resumo que lhe envio antes de confirmar.</p>';
+    : '<p>O prazo e a forma de entrega dependem da peça e estão no resumo que lhe envio antes de confirmar. Sem outra data combinada, entrego no máximo em 30 dias.</p>';
 
   return [
     {
@@ -68,7 +89,7 @@ ${prazoEntrega}
 <h2>6. Direito de livre resolução</h2>
 <p>${esc(LIVRE_RESOLUCAO)}</p>
 <p>${esc(SEM_LIVRE_RESOLUCAO_PERSONALIZADO)}</p>
-<details class="formulario-lr"><summary>Formulário de livre resolução</summary><pre>${esc(FORMULARIO_LIVRE_RESOLUCAO)}</pre></details>
+<details class="formulario-lr"><summary>Formulário de livre resolução</summary><pre>${esc(formulario)}</pre></details>
 <h2>7. Garantia</h2>
 ${paragrafos(textoGarantia())}
 <h2>8. Litígios e reclamações</h2>
@@ -88,7 +109,7 @@ ${identificacao}
   <li><strong>Visitas:</strong> para saber quantas são, conto as páginas vistas no próprio site, sem guardar nada no seu browser nem o endereço IP: só a página, de onde veio a visita (por exemplo, do Google) e o país (interesse legítimo).</li>
 </ul>
 <h2>A quem os damos</h2>
-${destinatariosHtml({ alojamento: 'cloudflare', dns: 'cloudflare', email: 'google', whatsapp: true, instagram: true }, { formato: 'lista' })}
+${destinatariosHtml({ alojamento: 'cloudflare', dns: 'cloudflare', email: 'google', whatsapp: true, instagram: true, entregas: 'transportadora', faturas: true, manutencao: { nome: 'R-Digital' } }, { formato: 'lista' })}
 <h2>Os seus direitos</h2>
 ${email ? direitosHtml({ email }) : direitosHtml({ email: 'por-confirmar@exemplo.invalid' }).replace(/<a href="mailto:por-confirmar@exemplo\.invalid">por-confirmar@exemplo\.invalid<\/a>/, porConfirmar('email'))}`,
     },

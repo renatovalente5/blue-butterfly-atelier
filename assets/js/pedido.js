@@ -172,6 +172,8 @@
       linhas.push('   ' + p.link);
     });
     if (estado.obs && estado.obs.trim()) { linhas.push(''); linhas.push('Observações: ' + estado.obs.trim()); }
+    var termos = $('[data-termos]', caixa); // as condições seguem com o pedido: é o que os Termos dizem
+    if (termos) linhas.push('', 'Condições: ' + termos.href);
     return linhas.join('\n');
   }
   // No telemóvel, a própria página segue para o wa.me (abre logo a aplicação); no computador, um separador novo.

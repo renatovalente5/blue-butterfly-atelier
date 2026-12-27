@@ -10,7 +10,7 @@ import {
   urlPeca, urlCategoria, categoria, pecasDe, comPecas, juntarTextos, altDe, altFoto, enquadramento,
 } from '../util.mjs';
 import { cabeca, atributosHtml, catalogoJson } from '../comum.mjs';
-import { contactos } from '../textos.mjs';
+import { avisoDaPeca, contactos, quemFaz } from '../textos.mjs';
 import { livroReclamacoes } from '../../legal-comum/index.mjs';
 import { assinatura } from '../assinatura-r-digital.mjs';
 
@@ -209,6 +209,8 @@ export function peca(p) {
   const pergunta = whatsappUrl(`Olá Carina! Tenho uma pergunta sobre a peça «${p.nome}».`);
   // A galeria: o vídeo da peça («video» no ficheiro dela; o painel não lhe mexe) à frente das fotografias. O cartão e
   // a imagem de partilha continuam a ser a 1.ª fotografia.
+  const quem = quemFaz(p);
+  const aviso = avisoDaPeca(p);
   const media = [...(p.video ? [{ video: p.video }] : []), ...p.fotos.map((foto, i) => ({ foto, i }))];
   const varias = media.length > 1;
   const slide = (m, k) => (m.video
@@ -244,6 +246,9 @@ export function peca(p) {
         <a class="ligacao" href="${pergunta}" ${FORA}>${icone('whatsapp')}Perguntar pelo WhatsApp</a>
       </div>
       <p class="ficha__nota">Feita por encomenda. O preço e o prazo dependem da personalização: respondo no WhatsApp.</p>
+      <p class="ficha__nota">Feita à sua escolha, não tem os 14 dias para desistir. <a href="${url('/termos/')}">Saber mais</a></p>
+      <p class="ficha__nota">${quem.rotulo}: ${quem.html}</p>
+      ${aviso ? `<p class="ficha__nota"><strong>Atenção:</strong> ${esc(aviso)}</p>` : ''}
     </div>
   </article>
   ${outras.length ? `<section class="seccao seccao--outras" aria-labelledby="outras-titulo"><div class="outras__topo"><h2 class="seccao__titulo" id="outras-titulo">Mais em ${esc(c.nome)}</h2><a class="ligacao" href="${urlCategoria(c)}">Ver todas${icone('seta')}</a></div>
@@ -288,6 +293,7 @@ export function pedido() {
       <a class="ligacao" data-pedido-ig-abrir hidden ${FORA}>Abrir a conversa no Instagram${icone('seta')}</a>
     </div>
     <p class="pedido-nota">${esc(e.nota)}</p>
+    <p class="pedido-nota">As peças são feitas à sua escolha e não têm os 14 dias para desistir. <a href="${url('/termos/')}" data-termos>Termos e condições</a></p>
     <p class="pedido-estado" data-pedido-estado role="status"></p>
   </div>
 </div></section>

@@ -96,6 +96,22 @@ conferir(![{ foco: '101% 0%' }, { foco: '50%' }, { foco: '50% 50% ' }, { foco: 5
   conferir(lista.length > 10 && !semEcra.length, `cada problema leva o ecrã do painel (${semEcra.map((p) => p.chave).join(', ')})`);
 }
 
+// 9. O que a lei pede antes do pedido (27 dez 2026): quem faz cada peça, o aviso dos prende-chupetas e da naninha (também numa
+//    peça nova), e nada prometido que ninguém faz (o site não manda emails) nem que não seja verdade.
+{
+  const { avisoDaPeca, quemFaz, paginasLegais } = await import('../src/textos.mjs');
+  const semHtml = (h) => h.replace(/<[^>]+>/g, '').replace(/&nbsp;/g, ' ');
+  conferir(quemFaz({ nome: 'Lancheira nova' }).rotulo === 'Feito por' && quemFaz({ nome: 'T-shirt nova' }).rotulo === 'Bordado por' && quemFaz({ nome: 'Toalhas com nome' }).rotulo === 'Bordado por', 'quem faz a peça, e quem só a borda');
+  conferir(Object.values(conteudo.produtos).filter(R.noSite).every((p) => semHtml(quemFaz(p).html).startsWith(conteudo.loja.nome)), 'cada ficha diz quem faz a peça');
+  conferir(avisoDaPeca({ nome: 'Porta-chuchas' }).includes('primeiro sinal de dano') && avisoDaPeca({ nome: 'Conjunto', frase: 'Do cesto ao prende-chupeta.' }).includes('primeiro sinal de dano'), 'um prende-chupeta leva o aviso, também dentro de um conjunto');
+  conferir(avisoDaPeca({ nome: 'Naninha' }).includes('12 meses') && avisoDaPeca({ nome: 'Lancheira' }) === '', 'a naninha leva aviso; uma lancheira não');
+  const legais = Object.fromEntries(paginasLegais().map((p) => [p.caminho, semHtml(p.html)]));
+  conferir(!/em anexo|aviso de receção por email/.test(legais['/termos/']) && legais['/termos/'].includes('ficam na conversa do WhatsApp'), 'os Termos só prometem o que se faz');
+  conferir(legais['/termos/'].includes('no máximo em 30 dias'), 'os Termos dizem a data-limite da entrega');
+  conferir(['transportadora que faz a entrega', 'Autoridade Tributária', 'R-Digital'].every((n) => legais['/privacidade/'].includes(n)), 'a privacidade diz a quem se dão os dados');
+  conferir(readFileSync(RAIZ + 'assets/js/pedido.js', 'utf8').includes("'Condições: ' + termos.href") && /data-termos/.test(readFileSync(RAIZ + 'src/variantes/b.mjs', 'utf8')), 'a mensagem do pedido leva a ligação para as condições');
+}
+
 console.log(`${ok} testes certos${falhas.length ? `, ${falhas.length} falhas:\n - ` + falhas.join('\n - ') : ''}`);
 // As anotações (no GitHub Actions): os problemas do conteúdo com o ecrã no título, como as do gerador; o resto, com
 // «(Só o Renato pode corrigir.)».
