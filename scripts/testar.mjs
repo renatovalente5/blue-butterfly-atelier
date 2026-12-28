@@ -107,7 +107,8 @@ conferir(![{ foco: '101% 0%' }, { foco: '50%' }, { foco: '50% 50% ' }, { foco: 5
   conferir(avisoDaPeca({ nome: 'Naninha' }).includes('12 meses') && avisoDaPeca({ nome: 'Lancheira' }) === '', 'a naninha leva aviso; uma lancheira não');
   const legais = Object.fromEntries(paginasLegais().map((p) => [p.caminho, semHtml(p.html)]));
   conferir(!/em anexo|aviso de receção por email/.test(legais['/termos/']) && legais['/termos/'].includes('ficam na conversa do WhatsApp'), 'os Termos só prometem o que se faz');
-  conferir(legais['/termos/'].includes('no máximo em 30 dias'), 'os Termos dizem a data-limite da entrega');
+  // (com o prazo ou a entrega escritos no painel, os Termos dizem-nos em vez desta: o que se grava lá nunca pára a publicação)
+  conferir(conteudo.loja.prazo || conteudo.loja.entrega || legais['/termos/'].includes('no máximo em 30 dias'), 'sem prazo escrito, os Termos dizem a data-limite da entrega');
   conferir(['transportadora que faz a entrega', 'Autoridade Tributária', 'R-Digital'].every((n) => legais['/privacidade/'].includes(n)), 'a privacidade diz a quem se dão os dados');
   conferir(readFileSync(RAIZ + 'assets/js/pedido.js', 'utf8').includes("'Condições: ' + termos.href") && /data-termos/.test(readFileSync(RAIZ + 'src/variantes/b.mjs', 'utf8')), 'a mensagem do pedido leva a ligação para as condições');
 }
